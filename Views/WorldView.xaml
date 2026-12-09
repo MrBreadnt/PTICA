@@ -1,0 +1,13 @@
+<!-- Блок: Контейнер OpenGL-вида -->
+<UserControl x:Class="PTICA.Views.WorldView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:glWpfControl="clr-namespace:OpenTK.Wpf;assembly=GLWpfControl"
+             Focusable="True"
+             Background="Black">
+    <Grid>
+        <glWpfControl:GLWpfControl x:Name="GlControl"
+                                   Render="GlControl_OnRender"
+                                   Focusable="True"/>
+    </Grid>
+</UserControl>
