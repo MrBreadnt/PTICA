@@ -114,8 +114,8 @@
                     Style="{StaticResource SettingsPanelStyle}">
             <TextBlock Text="Settings" FontSize="64" FontWeight="Bold"
                        Foreground="Black" HorizontalAlignment="Center" Margin="0,0,0,40"/>
-            <Button Content="Editor" Style="{StaticResource FlatButton}"
-                    IsEnabled="False" Opacity="0.5"/>
+            <Button Content="Editor" Command="{Binding Menu.EditorCommand}"
+                    Style="{StaticResource FlatButton}"/>
             <Button Content="{Binding Menu.MuteText}" Command="{Binding Menu.MuteCommand}" Style="{StaticResource FlatButton}"/>
             <Button Content="{Binding Menu.FullscreenText}" Command="{Binding Menu.FullscreenCommand}" Style="{StaticResource FlatButton}"/>
             <Button Content="Back" Command="{Binding Menu.SettingsBackCommand}" Style="{StaticResource FlatButton}"/>
