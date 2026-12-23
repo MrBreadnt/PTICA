@@ -7,5 +7,6 @@ public enum GameState
     Playing,
     Minigame,
     Paused,
+    Editor,
     GameOver,
 }

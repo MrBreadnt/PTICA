@@ -3,6 +3,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:PTICA.Views"
+        xmlns:editor="clr-namespace:PTICA.Views.Editor"
         Title="PTICA"
         Width="1280" Height="960"
         Background="Black"
@@ -27,6 +28,9 @@
 
                 <views:MainMenuView Visibility="{Binding IsMenuVisible, Converter={StaticResource BoolToVis}}"/>
 
+                <editor:EditorOverlayView DataContext="{Binding Editor}"
+                                  Visibility="{Binding DataContext.IsEditorMode, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"/>
+
                 <views:CrtOverlayView>
                     <views:CrtOverlayView.Style>
                         <Style TargetType="views:CrtOverlayView">
@@ -34,6 +38,9 @@
                             <Setter Property="Opacity" Value="0.4"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsEditorMode}" Value="True">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
                             </Style.Triggers>
