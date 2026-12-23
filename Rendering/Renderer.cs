@@ -179,6 +179,31 @@ public sealed class Renderer
         EmitVertex(x, y + height, u0, v1, color);
     }
 
+    public void DrawRotatedQuad2D(float centerX, float centerY, float width, float height,
+        int texId, Vector4 color, float rotation)
+    {
+        EnsureTexture(texId);
+        float halfWidth = width * 0.5f;
+        float halfHeight = height * 0.5f;
+        float cos = MathF.Cos(rotation);
+        float sin = MathF.Sin(rotation);
+
+        Vector2 Rotate(float x, float y) =>
+            new(centerX + x * cos - y * sin, centerY + x * sin + y * cos);
+
+        var topLeft = Rotate(-halfWidth, -halfHeight);
+        var topRight = Rotate(halfWidth, -halfHeight);
+        var bottomRight = Rotate(halfWidth, halfHeight);
+        var bottomLeft = Rotate(-halfWidth, halfHeight);
+
+        EmitVertex(topLeft.X, topLeft.Y, 0f, 0f, color);
+        EmitVertex(topRight.X, topRight.Y, 1f, 0f, color);
+        EmitVertex(bottomRight.X, bottomRight.Y, 1f, 1f, color);
+        EmitVertex(topLeft.X, topLeft.Y, 0f, 0f, color);
+        EmitVertex(bottomRight.X, bottomRight.Y, 1f, 1f, color);
+        EmitVertex(bottomLeft.X, bottomLeft.Y, 0f, 1f, color);
+    }
+
     public void DrawText2D(string text, float x, float y, float scale, FontAtlas font, Vector4 color)
     {
         float startX = x;

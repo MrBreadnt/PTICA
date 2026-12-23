@@ -5,6 +5,7 @@ using PTICA.Data;
 using PTICA.Gameplay;
 using PTICA.Gameplay.Activities;
 using PTICA.Rendering;
+using PTICA.ViewModels.Editor;
 using ReactiveUI;
 
 namespace PTICA.ViewModels;
@@ -17,6 +18,7 @@ public sealed class MainViewModel : ReactiveObject
     public HudViewModel Hud { get; } = new();
     public MainMenuViewModel Menu { get; }
     public ActivityRegistry Activities { get; } = new();
+    public EditorViewModel Editor { get; }
 
     public World World { get; private set; } = null!;
     public RatingSystem Rating => World.Rating;
@@ -42,6 +44,7 @@ public sealed class MainViewModel : ReactiveObject
             this.RaisePropertyChanged(nameof(IsPlaying));
             this.RaisePropertyChanged(nameof(IsMinigameVisible));
             this.RaisePropertyChanged(nameof(IsPaused));
+            this.RaisePropertyChanged(nameof(IsEditorMode));
             this.RaisePropertyChanged(nameof(IsGameOver));
             Menu?.SetPaused(value == GameState.Paused);
             UpdateMusic(value);
@@ -52,6 +55,7 @@ public sealed class MainViewModel : ReactiveObject
     public bool IsPlaying => State == GameState.Playing;
     public bool IsMinigameVisible => State == GameState.Minigame;
     public bool IsPaused => State == GameState.Paused;
+    public bool IsEditorMode => State == GameState.Editor;
     public bool IsGameOver => State == GameState.GameOver;
 
     public MainViewModel(AssetManager assets, Renderer renderer)
@@ -72,6 +76,7 @@ public sealed class MainViewModel : ReactiveObject
 
 
         Activities.Register("dirt", p => new DirtActivity(p));
+        Activities.Register("checkout", p => new CheckoutActivity(p));
 
         var player = CreatePlayer(assets);
         World = new World(player, assets, Activities);
@@ -80,6 +85,7 @@ public sealed class MainViewModel : ReactiveObject
 
         Menu = new MainMenuViewModel();
         Menu.StartGameRequested += async () => await StartGameAsync();
+        Menu.EditorRequested += () => StartEditor();
         Menu.QuitRequested += () => Application.Current.Shutdown();
         Menu.MuteRequested += () =>
         {
@@ -88,6 +94,9 @@ public sealed class MainViewModel : ReactiveObject
         };
         Menu.ResumeRequested += ResumeGame;
         Menu.MainMenuRequested += ReturnToMenu;
+
+
+        Editor = new EditorViewModel(_renderer, _assets, Activities, Scenes);
     }
 
     public void Initialize()
@@ -108,6 +117,13 @@ public sealed class MainViewModel : ReactiveObject
         World.Rating.Reset();
         Hud.Rating = Rating.Current;
         State = GameState.Playing;
+    }
+
+    private void StartEditor()
+    {
+        Menu.CloseSettings();
+        Editor.LoadScene(Scenes.Scene ?? SceneData.CreateDefault());
+        State = GameState.Editor;
     }
 
     public void PauseGame()
@@ -145,27 +161,42 @@ public sealed class MainViewModel : ReactiveObject
             case GameState.Minigame:
                 World.UpdateDuringMinigame(dt);
                 MiniGames.Active?.TickAnimation(dt);
+                MiniGames.Active?.SetOverlayOffsetY(
+                    (1f - MiniGames.Active.OverlayProgress) * _renderer.Height);
                 MiniGames.Active?.Update(dt, Input, _renderer.Width, _renderer.Height);
                 Hud.Rating = Rating.Current;
                 break;
 
+            case GameState.Editor:
+                Editor.Update(dt, Input);
+                break;
+
         }
 
-        _renderer.SetWorldCamera(World.Player.X, World.Player.Z, Renderer.DefaultWorldViewWidth-10f);
-        _renderer.BeginFrame(0.55f, 0.75f, 0.95f);
-        World.Render(_renderer);
 
-        if (State == GameState.Minigame && MiniGames.Active != null)
+        if (State != GameState.Editor)
         {
-            float offset = (1f - MiniGames.Active.OverlayProgress) * _renderer.Height;
-            _renderer.BeginOverlay2D(_renderer.Width, _renderer.Height,
-                new Vector4(0f, 0f, 0f, 1f));
-            _renderer.SetOverlayOffset(offset);
-            MiniGames.Active.Render(_renderer, _renderer.Width, _renderer.Height, _font);
-            _renderer.EndOverlay2D();
+            _renderer.SetWorldCamera(World.Player.X, World.Player.Z, Renderer.DefaultWorldViewWidth-10f);
+            _renderer.BeginFrame(0.55f, 0.75f, 0.95f);
+            World.Render(_renderer);
+
+            if (State == GameState.Minigame && MiniGames.Active != null)
+            {
+                float offset = (1f - MiniGames.Active.OverlayProgress) * _renderer.Height;
+                _renderer.BeginOverlay2D(_renderer.Width, _renderer.Height,
+                    new Vector4(0f, 0f, 0f, 1f));
+                _renderer.SetOverlayOffset(offset);
+                MiniGames.Active.Render(_renderer, _renderer.Width, _renderer.Height, _font);
+                _renderer.EndOverlay2D();
+            }
+
+            _renderer.EndFrame();
+        }
+        else
+        {
+            Editor.Render();
         }
 
-        _renderer.EndFrame();
         Input.EndFrame();
     }
 

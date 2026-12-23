@@ -29,6 +29,16 @@ public sealed class SceneData
             new ActivitySpawnData { Id = "dirt_1", ActivityTypeId = "dirt", X = 6, Z = 6, Radius = 2.5f },
             new ActivitySpawnData { Id = "dirt_2", ActivityTypeId = "dirt", X = -6, Z = 5, Radius = 2.5f },
             new ActivitySpawnData { Id = "dirt_3", ActivityTypeId = "dirt", X = 4, Z = -6, Radius = 2.5f },
+            new ActivitySpawnData
+            {
+                Id = "checkout",
+                ActivityTypeId = "checkout",
+                X = 0, Z = -0.5f, Radius = 2.5f,
+                LinkedPointIds = new() { "queue_1", "queue_2", "queue_3" },
+            },
+            new ActivitySpawnData { Id = "queue_1", ActivityTypeId = "queue_slot", X = 0, Z = -1.8f },
+            new ActivitySpawnData { Id = "queue_2", ActivityTypeId = "queue_slot", X = 0, Z = -3.1f },
+            new ActivitySpawnData { Id = "queue_3", ActivityTypeId = "queue_slot", X = 0, Z = -4.4f },
         }
     };
 

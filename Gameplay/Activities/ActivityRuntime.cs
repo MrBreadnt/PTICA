@@ -29,7 +29,7 @@ public abstract class ActivityRuntime
         GraceTimer = GraceSeconds;
     }
 
-    public void Update(float dt)
+    public virtual void Update(float dt)
     {
         if (State == ActivityState.WaitingGrace)
         {
@@ -41,6 +41,8 @@ public abstract class ActivityRuntime
     public abstract void Render(Renderer r);
 
     public abstract MiniGameViewModel CreateMiniGame();
+
+    public virtual void SetLinkedPoints(IReadOnlyList<ActivitySpawnData> points, AssetManager assets) { }
 
     public void Resolve() => State = ActivityState.Resolved;
 }

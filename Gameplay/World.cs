@@ -154,14 +154,24 @@ public sealed class World
     private void TrySpawnOne()
     {
         var usedIds = _activities.Select(a => a.Point.Id).ToHashSet();
-        var free = _spawnPoints.Where(p => !usedIds.Contains(p.Id)).ToList();
+        var linkedIds = _spawnPoints
+            .SelectMany(point => point.LinkedPointIds)
+            .ToHashSet(StringComparer.Ordinal);
+        var free = _spawnPoints
+            .Where(point => !usedIds.Contains(point.Id) && !linkedIds.Contains(point.Id))
+            .ToList();
         if (free.Count == 0)
             return;
 
         var point = free[Random.Shared.Next(free.Count)];
         try
         {
-            _activities.Add(_registry.Create(point));
+            var activity = _registry.Create(point);
+            var linkedPoints = _spawnPoints
+                .Where(candidate => point.LinkedPointIds.Contains(candidate.Id, StringComparer.Ordinal))
+                .ToArray();
+            activity.SetLinkedPoints(linkedPoints, _assets);
+            _activities.Add(activity);
         }
         catch (Exception ex)
         {

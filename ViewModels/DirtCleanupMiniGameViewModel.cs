@@ -147,12 +147,12 @@ public sealed class DirtCleanupMiniGameViewModel : MiniGameViewModel
             float u1 = width / tileU;
             float v1 = height * _floorAspect / tileU;
 
-            r.DrawQuad2D(0, OverlayOffsetY, width, height, _floorTexId,
+            r.DrawQuad2D(0, 0, width, height, _floorTexId,
                 Vector4.One, 0, 0, u1, v1);
         }
         else
         {
-            r.DrawRect2D(0, OverlayOffsetY, width, height,
+            r.DrawRect2D(0, 0, width, height,
                 new Vector4(0.55f, 0.45f, 0.35f, 1f));
         }
 
@@ -187,7 +187,7 @@ public sealed class DirtCleanupMiniGameViewModel : MiniGameViewModel
 
                         r.DrawRect2D(
                             gx * cW + sx * subW,
-                            OverlayOffsetY + gy * cH + sy * subH,
+                            gy * cH + sy * subH,
                             subW + 0.5f, subH + 0.5f,
                             col);
                     }
@@ -196,7 +196,7 @@ public sealed class DirtCleanupMiniGameViewModel : MiniGameViewModel
         var hint = "Помой пол с помощью курсора";
         const float hs = 2f;
         var hsz = r.MeasureText2D(hint, hs, font);
-        r.DrawText2D(hint, width / 2f - hsz.X / 2f, OverlayOffsetY + 20, hs, font,
+        r.DrawText2D(hint, width / 2f - hsz.X / 2f, 20, hs, font,
             new Vector4(0f, 0f, 0f, 1f));
     }
 

@@ -26,6 +26,7 @@ public abstract class MiniGameViewModel
     }
 
     protected float OverlayOffsetY { get; private set; }
+    public void SetOverlayOffsetY(float offsetY) => OverlayOffsetY = offsetY;
 
     public async Task PrepareAsync()
     {

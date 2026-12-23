@@ -34,5 +34,6 @@ public static class AssetPaths
     public static class Props
     {
         public const string Cashbox = SpritesRoot + "/Props/cashbox.png";
+        public const string Scanner = SpritesRoot + "/Props/scaner.png";
     }
 }
