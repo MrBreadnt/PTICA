@@ -10,7 +10,7 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
     private const float RotationSpeed = 2.8f;
     private const float AngleTolerance = 12f * MathF.PI / 180f;
     private const float BeamLength = 100f;
-    private const float BeamWidth = 16f;
+    private const float BeamWidth = 10f;
     private const float BeamOffset = 68f;
     private const string ScannerImagePath = AssetPaths.Props.Scanner;
 
@@ -28,12 +28,9 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
 
     private static readonly ProductDefinition[] ProductCatalog =
     {
-        new(AssetPaths.Player.Idle0, ProductSizeAxis.Width, 96f),
-        new(AssetPaths.Player.Idle1, ProductSizeAxis.Height, 92f),
-        new(AssetPaths.Player.Walk0, ProductSizeAxis.Width, 112f),
-        new(AssetPaths.Player.Walk1, ProductSizeAxis.Height, 104f),
-        new(AssetPaths.Player.Walk2, ProductSizeAxis.Width, 82f),
-        new(AssetPaths.SpritesRoot + "/Characters/walk_3.png", ProductSizeAxis.Height, 86f),
+        new(AssetPaths.SpritesRoot + "/Props/product_1.png", ProductSizeAxis.Height, 300f),
+        new(AssetPaths.SpritesRoot + "/Props/product_2.png", ProductSizeAxis.Height, 220f),
+        new(AssetPaths.SpritesRoot + "/Props/product_3.png", ProductSizeAxis.Height, 340f),
     };
 
     private sealed class Product
@@ -68,7 +65,8 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
             throw new InvalidOperationException("Checkout minigame requires an asset manager.");
 
         _scannerTexture = Assets.LoadTextureOrDefault(ScannerImagePath, 80, 110, 150);
-        _floorTexture = Assets.LoadTextureOrDefault(AssetPaths.Environment.Ground, 130, 130, 130, repeat: true);
+        _floorTexture = Assets.LoadTextureOrDefault(
+            AssetPaths.SpritesRoot + "/Environment/table.png", 130, 130, 130);
         foreach (var definition in ProductCatalog)
         {
             if (!float.IsFinite(definition.Size) || definition.Size <= 0f)
@@ -139,7 +137,7 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
     public override void Render(Renderer r, int width, int height, FontAtlas font)
     {
         if (_floorTexture > 0)
-            r.DrawQuad2D(0, 0, width, height, _floorTexture, Vector4.One, 0f, 0f, 2f, 2f);
+            r.DrawQuad2D(0, 0, width, height, _floorTexture, Vector4.One, 0f, 0f, 1f, 1f);
         else
             r.DrawRect2D(0, 0, width, height, new Vector4(0.7f, 0.65f, 0.52f, 1f));
 
@@ -156,7 +154,7 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
 
         var beamCenter = GetRotatedPoint(BeamOffset, 0f);
         r.DrawRotatedQuad2D(beamCenter.X, beamCenter.Y, BeamLength, BeamWidth, 0,
-            new Vector4(1f, 0.05f, 0.05f, 0.32f), _scannerAngle);
+            new Vector4(1f, 0.05f, 0.05f, 0.95f), _scannerAngle);
         var scannerCenter = GetRotatedPoint(-70f, 30f);
         r.DrawRotatedQuad2D(scannerCenter.X, scannerCenter.Y, 300f, 200f, _scannerTexture,
             new Vector4(1f, 1f, 1f, 0.95f), _scannerAngle);
@@ -198,8 +196,8 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
                 float maxX = MathF.Max(minX + 1f, width - extentX - 8f);
                 float minY = MathF.Min(height * 0.5f, 100f + extentY);
                 float maxY = MathF.Max(minY + 1f, height - extentY - 40f);
-                x = Random.Shared.NextSingle() * (maxX - minX) + minX;
-                y = Random.Shared.NextSingle() * (maxY - minY) + minY;
+                x = RandomCentered(minX, maxX);
+                y = RandomCentered(minY, maxY);
                 float radius = MathF.Sqrt(itemWidth * itemWidth + itemHeight * itemHeight) * 0.5f;
                 if (_products.All(product =>
                     {
@@ -217,8 +215,8 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
 
             if (!placed)
             {
-                x = width * (i + 1f) / (count + 1f);
-                y = height * (i % 2 == 0 ? 0.43f : 0.68f);
+                x = RandomCentered(width * 0.35f, width * 0.65f);
+                y = RandomCentered(height * 0.35f, height * 0.65f);
             }
 
             _products.Add(new Product
@@ -245,6 +243,9 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
         float dx = x1 - x2, dy = y1 - y2;
         return dx * dx + dy * dy;
     }
+
+    private static float RandomCentered(float min, float max) =>
+        min + (max - min) * (Random.Shared.NextSingle() + Random.Shared.NextSingle()) * 0.5f;
 
     private static float NormalizeAngle(float angle)
     {
