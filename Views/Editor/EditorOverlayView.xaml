@@ -135,6 +135,20 @@
                                   ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
                                   ItemTemplate="{StaticResource EditorComboBoxItemTemplate}"
                                   IsTextSearchEnabled="True" MaxDropDownHeight="260" Margin="0,0,0,6"/>
+                        <TextBlock Text="Activity point (optional)" Foreground="#AAA" Margin="0,2,0,2"/>
+                        <ComboBox ItemsSource="{Binding AvailableActivityPointOptions}"
+                                  SelectedValuePath="Id"
+                                  DisplayMemberPath="Label"
+                                  SelectedValue="{Binding SelectedObject.ActivityPointId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
+                                  IsTextSearchEnabled="True" MaxDropDownHeight="180" Margin="0,0,0,6"/>
+                        <TextBlock Text="Texture while activity is active (optional)" Foreground="#AAA" Margin="0,2,0,2"/>
+                        <ComboBox ItemsSource="{Binding AvailableActivitySpriteOptions}"
+                                  SelectedValuePath="Path"
+                                  DisplayMemberPath="Label"
+                                  SelectedValue="{Binding SelectedObject.ActivitySpritePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
+                                  IsTextSearchEnabled="True" MaxDropDownHeight="180" Margin="0,0,0,6"/>
                         <CheckBox Content="Fade when player is behind"
                                   IsChecked="{Binding SelectedObject.FadeWhenPlayerBehind, Mode=TwoWay}"
                                   Foreground="White" Margin="0,0,0,6"/>

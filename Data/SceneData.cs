@@ -22,6 +22,14 @@ public sealed class SceneData
                 Name = "Cashbox",
                 SpritePath = "Assets/Sprites/Props/cashbox.png",
                 X = 0, Z = 1.5f, Width = 4f, Height = 4.5f
+            },
+            new SceneObjectData
+            {
+                Name = "Shelf display",
+                SpritePath = "Assets/Sprites/Props/product_1.png",
+                ActivityPointId = "shelf_sorting",
+                ActivitySpritePath = "Assets/Sprites/Props/product_2.png",
+                X = -5, Z = -5, Width = 3.5f, Height = 3.5f
             }
         },
         ActivitySpawns = new()
@@ -29,6 +37,7 @@ public sealed class SceneData
             new ActivitySpawnData { Id = "dirt_1", ActivityTypeId = "dirt", X = 6, Z = 6, Radius = 2.5f },
             new ActivitySpawnData { Id = "dirt_2", ActivityTypeId = "dirt", X = -6, Z = 5, Radius = 2.5f },
             new ActivitySpawnData { Id = "dirt_3", ActivityTypeId = "dirt", X = 4, Z = -6, Radius = 2.5f },
+            new ActivitySpawnData { Id = "shelf_sorting", ActivityTypeId = "shelf_sorting", X = -5, Z = -5, Radius = 2.5f },
             new ActivitySpawnData
             {
                 Id = "checkout",
@@ -103,6 +112,8 @@ public sealed class SceneObjectData
                 _spritePath = value;
         }
     }
+    public string ActivityPointId { get; set; } = "";
+    public string ActivitySpritePath { get; set; } = "";
     public float X { get; set; }
     public float Z { get; set; }
     public float Width { get; set; } = 2f;

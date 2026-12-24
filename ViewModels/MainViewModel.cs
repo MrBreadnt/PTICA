@@ -77,6 +77,7 @@ public sealed class MainViewModel : ReactiveObject
 
         Activities.Register("dirt", p => new DirtActivity(p));
         Activities.Register("checkout", p => new CheckoutActivity(p));
+        Activities.Register("shelf_sorting", p => new ShelfSortingActivity(p));
 
         var player = CreatePlayer(assets);
         World = new World(player, assets, Activities);

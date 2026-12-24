@@ -34,6 +34,9 @@ public sealed class EditorItemVm : ReactiveObject
     }
 }
 
+public sealed record ActivityPointOption(string Id, string Label);
+public sealed record ActivitySpriteOption(string Path, string Label);
+
 public sealed class EditorViewModel : ReactiveObject
 {
     private const float MinSpriteSize = 0.1f;
@@ -101,6 +104,12 @@ public sealed class EditorViewModel : ReactiveObject
         set => this.RaiseAndSetIfChanged(ref _selectedActivityType, value);
     }
 
+    private readonly ObservableCollection<ActivityPointOption> _activityPointOptions = new();
+    public ReadOnlyObservableCollection<ActivityPointOption> AvailableActivityPointOptions { get; }
+
+    private readonly ObservableCollection<ActivitySpriteOption> _activitySpriteOptions = new();
+    public ReadOnlyObservableCollection<ActivitySpriteOption> AvailableActivitySpriteOptions { get; }
+
     private readonly ObservableCollection<string> _spritePaths = new();
     public ReadOnlyObservableCollection<string> AvailableSpritePaths { get; }
 
@@ -124,6 +133,7 @@ public sealed class EditorViewModel : ReactiveObject
             this.RaisePropertyChanged(nameof(SelectedObject));
             this.RaisePropertyChanged(nameof(SelectedSpriteAsset));
             this.RaisePropertyChanged(nameof(SelectedPoint));
+            this.RaisePropertyChanged(nameof(SelectedPointId));
             this.RaisePropertyChanged(nameof(SelectedPlayerSpawn));
             this.RaisePropertyChanged(nameof(HasObjectSelected));
             this.RaisePropertyChanged(nameof(HasSpriteAssetSelected));
@@ -135,6 +145,45 @@ public sealed class EditorViewModel : ReactiveObject
     public SceneObjectData? SelectedObject => SelectedItem?.Data as SceneObjectData;
     public SpriteAssetData? SelectedSpriteAsset => SelectedItem?.Data as SpriteAssetData;
     public ActivitySpawnData? SelectedPoint => SelectedItem?.Data as ActivitySpawnData;
+    public string SelectedPointId
+    {
+        get => SelectedPoint?.Id ?? "";
+        set
+        {
+            var point = SelectedPoint;
+            if (point == null || string.IsNullOrWhiteSpace(value) || point.Id == value)
+                return;
+
+            if (Scene.ActivitySpawns.Any(other =>
+                    !ReferenceEquals(other, point) &&
+                    string.Equals(other.Id, value, StringComparison.Ordinal)))
+            {
+                StatusMessage = $"Point id '{value}' is already in use";
+                this.RaisePropertyChanged(nameof(SelectedPointId));
+                return;
+            }
+
+            string oldId = point.Id;
+            point.Id = value;
+            foreach (var sceneObject in Scene.Objects)
+            {
+                if (string.Equals(sceneObject.ActivityPointId, oldId, StringComparison.Ordinal))
+                    sceneObject.ActivityPointId = value;
+            }
+            foreach (var linkedPoint in Scene.ActivitySpawns)
+            {
+                for (int i = 0; i < linkedPoint.LinkedPointIds.Count; i++)
+                {
+                    if (string.Equals(linkedPoint.LinkedPointIds[i], oldId, StringComparison.Ordinal))
+                        linkedPoint.LinkedPointIds[i] = value;
+                }
+            }
+
+            this.RaisePropertyChanged(nameof(SelectedPointId));
+            RefreshActivityPointOptions();
+            RefreshLabels();
+        }
+    }
     public PlayerSpawnData? SelectedPlayerSpawn => SelectedItem?.Data as PlayerSpawnData;
     public bool HasObjectSelected => SelectedObject != null;
     public bool HasSpriteAssetSelected => SelectedSpriteAsset != null;
@@ -158,6 +207,10 @@ public sealed class EditorViewModel : ReactiveObject
         foreach (var id in registry.RegisteredIds)
             _activityTypes.Add(id);
         AvailableActivityTypes = new ReadOnlyObservableCollection<string>(_activityTypes);
+        AvailableActivityPointOptions =
+            new ReadOnlyObservableCollection<ActivityPointOption>(_activityPointOptions);
+        AvailableActivitySpriteOptions =
+            new ReadOnlyObservableCollection<ActivitySpriteOption>(_activitySpriteOptions);
         AvailableSpritePaths = new ReadOnlyObservableCollection<string>(_spritePaths);
         Items = new ReadOnlyObservableCollection<EditorItemVm>(_items);
 
@@ -214,6 +267,7 @@ public sealed class EditorViewModel : ReactiveObject
 
         if (!_spritePaths.Contains(SelectedSpritePath))
             SelectedSpritePath = _spritePaths.FirstOrDefault() ?? AssetPaths.Props.Cashbox;
+        RefreshActivitySpriteOptions();
     }
 
     private static SpriteAssetData CreateDefaultSpriteAsset(string path)
@@ -273,6 +327,8 @@ public sealed class EditorViewModel : ReactiveObject
 
     private void RefreshLabels()
     {
+        RefreshActivityPointOptions();
+        RefreshActivitySpriteOptions();
         foreach (var item in _items)
         {
             item.Label = item.Kind switch
@@ -284,6 +340,43 @@ public sealed class EditorViewModel : ReactiveObject
                 _ => item.Label,
             };
         }
+    }
+
+    private void RefreshActivityPointOptions()
+    {
+        var options = new[]
+            {
+                new ActivityPointOption("", "(none)"),
+            }
+            .Concat(Scene.ActivitySpawns
+                .OrderBy(point => point.Id, StringComparer.Ordinal)
+                .Select(point => new ActivityPointOption(
+                    point.Id, $"{point.Id} [{point.ActivityTypeId}]")))
+            .ToArray();
+
+        if (_activityPointOptions.SequenceEqual(options))
+            return;
+
+        _activityPointOptions.Clear();
+        foreach (var option in options)
+            _activityPointOptions.Add(option);
+    }
+
+    private void RefreshActivitySpriteOptions()
+    {
+        var options = new[]
+            {
+                new ActivitySpriteOption("", "(same as base texture)"),
+            }
+            .Concat(_spritePaths.Select(path => new ActivitySpriteOption(path, path)))
+            .ToArray();
+
+        if (_activitySpriteOptions.SequenceEqual(options))
+            return;
+
+        _activitySpriteOptions.Clear();
+        foreach (var option in options)
+            _activitySpriteOptions.Add(option);
     }
 
     public void Update(float dt, InputState input)
@@ -784,9 +877,10 @@ public sealed class EditorViewModel : ReactiveObject
         if (data is SpriteAssetData spriteAsset)
         {
             if (Scene.Objects.Any(sceneObject =>
-                    string.Equals(sceneObject.SpritePath, spriteAsset.TexturePath, StringComparison.OrdinalIgnoreCase)))
+                    string.Equals(sceneObject.SpritePath, spriteAsset.TexturePath, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(sceneObject.ActivitySpritePath, spriteAsset.TexturePath, StringComparison.OrdinalIgnoreCase)))
             {
-                StatusMessage = "Remove placed sprites before deleting this asset entry";
+                StatusMessage = "Remove placed sprites and activity texture links before deleting this asset entry";
                 return;
             }
             Scene.SpriteAssets.Remove(spriteAsset);
@@ -798,6 +892,14 @@ public sealed class EditorViewModel : ReactiveObject
         }
         else if (data is ActivitySpawnData point)
         {
+            foreach (var linkedObject in Scene.Objects)
+            {
+                if (string.Equals(linkedObject.ActivityPointId, point.Id, StringComparison.Ordinal))
+                    linkedObject.ActivityPointId = "";
+            }
+            foreach (var linkedPoint in Scene.ActivitySpawns)
+                linkedPoint.LinkedPointIds.RemoveAll(id =>
+                    string.Equals(id, point.Id, StringComparison.Ordinal));
             Scene.ActivitySpawns.Remove(point);
         }
         else if (data is PlayerSpawnData)

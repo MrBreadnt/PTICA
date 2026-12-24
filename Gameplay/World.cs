@@ -186,10 +186,11 @@ public sealed class World
             nextX, nextZ, Player.SpriteWidth, Player.SpriteHeight, playerAsset, hitbox: true);
         foreach (var sceneObject in _objects)
         {
+            var objectAsset = GetSceneObjectAsset(sceneObject);
             var objectBox = GetWorldBox(
                 sceneObject.Data.X, sceneObject.Data.Z,
                 sceneObject.Data.Width, sceneObject.Data.Height,
-                sceneObject.Asset, hitbox: true);
+                objectAsset, hitbox: true);
             if (!playerBox.Intersects(objectBox))
                 continue;
 
@@ -246,14 +247,16 @@ public sealed class World
         int order = 0;
         foreach (var sceneObject in _objects)
         {
+            string texturePath = GetSceneObjectTexturePath(sceneObject);
+            var objectAsset = GetSceneObjectAsset(sceneObject, texturePath);
             var objectTextureBox = GetWorldBox(
                 sceneObject.Data.X, sceneObject.Data.Z,
                 sceneObject.Data.Width, sceneObject.Data.Height,
-                sceneObject.Asset, hitbox: false);
+                objectAsset, hitbox: false);
             var objectHitbox = GetWorldBox(
                 sceneObject.Data.X, sceneObject.Data.Z,
                 sceneObject.Data.Width, sceneObject.Data.Height,
-                sceneObject.Asset, hitbox: true);
+                objectAsset, hitbox: true);
 
             bool fade = sceneObject.Data.FadeWhenPlayerBehind &&
                 (sceneObject.IsFaded
@@ -268,7 +271,7 @@ public sealed class World
             drawables.Add(new WorldDrawItem(sceneObject.Data.Z, order++, new DrawCommand
             {
                 Type = DrawCommand.CmdSprite,
-                TexId = sceneObject.TextureId,
+                TexId = GetSceneObjectTexture(sceneObject, texturePath),
                 X = sceneObject.Data.X,
                 Y = sceneObject.Data.Z,
                 Width = sceneObject.Data.Width,
@@ -323,6 +326,34 @@ public sealed class World
         _spriteAssets[path] = asset;
         return asset;
     }
+
+    private string GetSceneObjectTexturePath(SceneObjectRuntime sceneObject)
+    {
+        if (!string.IsNullOrWhiteSpace(sceneObject.Data.ActivityPointId))
+        {
+            var activity = _activities.FirstOrDefault(candidate =>
+                string.Equals(candidate.Point.Id, sceneObject.Data.ActivityPointId, StringComparison.Ordinal));
+            if (activity != null && activity.State != ActivityState.Resolved &&
+                !string.IsNullOrWhiteSpace(sceneObject.Data.ActivitySpritePath))
+                return sceneObject.Data.ActivitySpritePath;
+        }
+
+        return sceneObject.Data.SpritePath;
+    }
+
+    private SpriteAssetData GetSceneObjectAsset(
+        SceneObjectRuntime sceneObject, string? texturePath = null)
+    {
+        texturePath ??= GetSceneObjectTexturePath(sceneObject);
+        return string.Equals(texturePath, sceneObject.Data.SpritePath, StringComparison.OrdinalIgnoreCase)
+            ? sceneObject.Asset
+            : GetSpriteAsset(texturePath);
+    }
+
+    private int GetSceneObjectTexture(SceneObjectRuntime sceneObject, string texturePath) =>
+        string.Equals(texturePath, sceneObject.Data.SpritePath, StringComparison.OrdinalIgnoreCase)
+            ? sceneObject.TextureId
+            : _assets.LoadTextureOrDefault(texturePath, 180, 180, 180);
 
     private SpriteAssetData GetPlayerAsset() =>
         _spriteAssetsByTexture.TryGetValue(Player.Animator.CurrentTextureId, out var asset)
