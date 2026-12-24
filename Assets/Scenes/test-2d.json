@@ -1,88 +1,164 @@
 {
-  "Name": "2d-test-scene",
+  "Name": "shelf-map",
   "Objects": [
     {
-      "Name": "Cashbox",
-      "SpritePath": "Assets/Sprites/Props/cashbox.png",
+      "Name": "Full shelf row 1 left",
+      "SpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivityPointId": "shelf_1",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf.png",
+      "X": -6,
+      "Z": -5,
+      "Width": 3.5,
+      "Height": 3.5,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Full shelf row 1 center",
+      "SpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivityPointId": "shelf_2",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf_empty.png",
       "X": 0,
-      "Z": 1.5,
-      "Width": 4,
-      "Height": 4.5
+      "Z": -5.0324993,
+      "Width": 3.5,
+      "Height": 3.4675007,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Full shelf row 1 right",
+      "SpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivityPointId": "shelf_3",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf.png",
+      "X": 6,
+      "Z": -5,
+      "Width": 3.5,
+      "Height": 3.5,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Full shelf row 2 left",
+      "SpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivityPointId": "shelf_4",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf_empty.png",
+      "X": -6,
+      "Z": -9,
+      "Width": 3.5,
+      "Height": 3.5,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Full shelf row 2 center",
+      "SpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivityPointId": "shelf_5",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf.png",
+      "X": 0,
+      "Z": -9,
+      "Width": 3.5,
+      "Height": 3.5,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Full shelf row 2 right",
+      "SpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivityPointId": "shelf_6",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf_empty.png",
+      "X": 6,
+      "Z": -9,
+      "Width": 3.5,
+      "Height": 3.5,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Checkout cash register",
+      "SpritePath": "Assets/Sprites/Props/kassa2.png",
+      "ActivityPointId": "checkout",
+      "ActivitySpritePath": "",
+      "X": 1.2749987,
+      "Z": 0.17250061,
+      "Width": 13.740002,
+      "Height": 2.3549995,
+      "FadeWhenPlayerBehind": false
+    },
+    {
+      "Name": "Sprite 8",
+      "SpritePath": "Assets/Sprites/Props/cashbox.png",
+      "ActivityPointId": "",
+      "ActivitySpritePath": "",
+      "X": -3.2925,
+      "Z": 0.11250019,
+      "Width": 4.4849997,
+      "Height": 1.6949997,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Sprite 9",
+      "SpritePath": "Assets/Sprites/Environment/tiled_10x2.png",
+      "ActivityPointId": "",
+      "ActivitySpritePath": "",
+      "X": 1.0424995,
+      "Z": 9.487501,
+      "Width": 30.104998,
+      "Height": 7.080003,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Sprite 10",
+      "SpritePath": "Assets/Sprites/Environment/tiled_2x15.png",
+      "ActivityPointId": "",
+      "ActivitySpritePath": "",
+      "X": -11.460002,
+      "Z": 32.9025,
+      "Width": 6.8700027,
+      "Height": 57.96,
+      "FadeWhenPlayerBehind": false
+    },
+    {
+      "Name": "Sprite 11",
+      "SpritePath": "Assets/Sprites/Environment/tiled_2x15.png",
+      "ActivityPointId": "",
+      "ActivitySpritePath": "",
+      "X": 11.490002,
+      "Z": 31.372496,
+      "Width": 6.8700027,
+      "Height": 58,
+      "FadeWhenPlayerBehind": true
+    },
+    {
+      "Name": "Sprite 12",
+      "SpritePath": "Assets/Sprites/Environment/door.png",
+      "ActivityPointId": "",
+      "ActivitySpritePath": "",
+      "X": -0.030000687,
+      "Z": -17.137499,
+      "Width": 16.410002,
+      "Height": 6.8100014,
+      "FadeWhenPlayerBehind": false
     }
   ],
-  "PlayerSpawn": {
-    "X": 0,
-    "Z": 0
-  },
   "SpriteAssets": [
     {
-      "TexturePath": "Assets/Sprites/Props/cashbox.png",
-      "HitboxX": 0.1,
+      "TexturePath": "Assets/Sprites/Props/shelf_empty.png",
+      "HitboxX": 0.04999981,
       "HitboxY": 0.72,
-      "HitboxWidth": 0.8,
-      "HitboxHeight": 0.28,
-      "TextureBoxX": 0,
-      "TextureBoxY": 0,
-      "TextureBoxWidth": 1,
-      "TextureBoxHeight": 1
+      "HitboxWidth": 0.88800025,
+      "HitboxHeight": 0.21099973,
+      "TextureBoxX": 0.09799938,
+      "TextureBoxY": 0.1630001,
+      "TextureBoxWidth": 0.81600016,
+      "TextureBoxHeight": 0.75599974
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/shelf.png",
+      "HitboxX": 0.07571411,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.86999977,
+      "HitboxHeight": 0.24499929,
+      "TextureBoxX": 0.1142856,
+      "TextureBoxY": 0.08214215,
+      "TextureBoxWidth": 0.80999976,
+      "TextureBoxHeight": 0.84428567
     },
     {
       "TexturePath": "Assets/Sprites/Characters/idle_0.png",
-      "HitboxX": 0.2,
-      "HitboxY": 0.67,
-      "HitboxWidth": 0.6,
-      "HitboxHeight": 0.33,
-      "TextureBoxX": 0,
-      "TextureBoxY": 0,
-      "TextureBoxWidth": 1,
-      "TextureBoxHeight": 1
-    },
-    {
-      "TexturePath": "Assets/Sprites/Characters/idle_1.png",
-      "HitboxX": 0.2,
-      "HitboxY": 0.67,
-      "HitboxWidth": 0.6,
-      "HitboxHeight": 0.33,
-      "TextureBoxX": 0,
-      "TextureBoxY": 0,
-      "TextureBoxWidth": 1,
-      "TextureBoxHeight": 1
-    },
-    {
-      "TexturePath": "Assets/Sprites/Characters/walk_0.png",
-      "HitboxX": 0.2,
-      "HitboxY": 0.67,
-      "HitboxWidth": 0.6,
-      "HitboxHeight": 0.33,
-      "TextureBoxX": 0,
-      "TextureBoxY": 0,
-      "TextureBoxWidth": 1,
-      "TextureBoxHeight": 1
-    },
-    {
-      "TexturePath": "Assets/Sprites/Characters/walk_1.png",
-      "HitboxX": 0.2,
-      "HitboxY": 0.67,
-      "HitboxWidth": 0.6,
-      "HitboxHeight": 0.33,
-      "TextureBoxX": 0,
-      "TextureBoxY": 0,
-      "TextureBoxWidth": 1,
-      "TextureBoxHeight": 1
-    },
-    {
-      "TexturePath": "Assets/Sprites/Characters/walk_2.png",
-      "HitboxX": 0.2,
-      "HitboxY": 0.67,
-      "HitboxWidth": 0.6,
-      "HitboxHeight": 0.33,
-      "TextureBoxX": 0,
-      "TextureBoxY": 0,
-      "TextureBoxWidth": 1,
-      "TextureBoxHeight": 1
-    },
-    {
-      "TexturePath": "Assets/Sprites/Characters/walk_3.png",
       "HitboxX": 0.2,
       "HitboxY": 0.67,
       "HitboxWidth": 0.6,
@@ -102,39 +178,314 @@
       "TextureBoxY": 0,
       "TextureBoxWidth": 1,
       "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Characters/idle_1.png",
+      "HitboxX": 0.2,
+      "HitboxY": 0.6666667,
+      "HitboxWidth": 0.6,
+      "HitboxHeight": 0.33333334,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Characters/walk_0.png",
+      "HitboxX": 0.2,
+      "HitboxY": 0.6666667,
+      "HitboxWidth": 0.6,
+      "HitboxHeight": 0.33333334,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Characters/walk_1.png",
+      "HitboxX": 0.2,
+      "HitboxY": 0.6666667,
+      "HitboxWidth": 0.6,
+      "HitboxHeight": 0.33333334,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Characters/walk_2.png",
+      "HitboxX": 0.2,
+      "HitboxY": 0.6666667,
+      "HitboxWidth": 0.6,
+      "HitboxHeight": 0.33333334,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Characters/walk_3.png",
+      "HitboxX": 0.2,
+      "HitboxY": 0.6666667,
+      "HitboxWidth": 0.6,
+      "HitboxHeight": 0.33333334,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Environment/table.png",
+      "HitboxX": 0.1,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.8,
+      "HitboxHeight": 0.28,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/box.png",
+      "HitboxX": 0.1,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.8,
+      "HitboxHeight": 0.28,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/cashbox.png",
+      "HitboxX": 0,
+      "HitboxY": 0,
+      "HitboxWidth": 1,
+      "HitboxHeight": 1,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/kassa2.png",
+      "HitboxX": 0.45534417,
+      "HitboxY": 0.23783782,
+      "HitboxWidth": 0.5446558,
+      "HitboxHeight": 0.7621622,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0.23243229,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 0.7675677
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/product_1.png",
+      "HitboxX": 0.1,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.8,
+      "HitboxHeight": 0.28,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/product_2.png",
+      "HitboxX": 0.1,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.8,
+      "HitboxHeight": 0.28,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/product_3.png",
+      "HitboxX": 0.10599976,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.8,
+      "HitboxHeight": 0.27999997,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Props/scaner.png",
+      "HitboxX": 0.1,
+      "HitboxY": 0.72,
+      "HitboxWidth": 0.8,
+      "HitboxHeight": 0.28,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Environment/tiled_8x3.png",
+      "HitboxX": 0,
+      "HitboxY": 0,
+      "HitboxWidth": 1,
+      "HitboxHeight": 1,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Environment/tiled_10x2.png",
+      "HitboxX": 0,
+      "HitboxY": 0,
+      "HitboxWidth": 1,
+      "HitboxHeight": 1,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Environment/tiled_2x15.png",
+      "HitboxX": 0,
+      "HitboxY": 0,
+      "HitboxWidth": 1,
+      "HitboxHeight": 1,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
+    },
+    {
+      "TexturePath": "Assets/Sprites/Environment/door.png",
+      "HitboxX": 0,
+      "HitboxY": 0,
+      "HitboxWidth": 1,
+      "HitboxHeight": 1,
+      "TextureBoxX": 0,
+      "TextureBoxY": 0,
+      "TextureBoxWidth": 1,
+      "TextureBoxHeight": 1
     }
   ],
   "ActivitySpawns": [
     {
-      "Id": "dirt_1",
-      "ActivityTypeId": "dirt",
-      "X": 6,
-      "Z": 6,
-      "Radius": 2.5,
-      "LinkedPointIds": []
-    },
-    {
-      "Id": "dirt_2",
-      "ActivityTypeId": "dirt",
+      "Id": "shelf_1",
+      "ActivityTypeId": "shelf_sorting",
       "X": -6,
-      "Z": 5,
-      "Radius": 2.5,
+      "Z": -5,
+      "Radius": 1.5,
       "LinkedPointIds": []
     },
     {
-      "Id": "dirt_3",
+      "Id": "shelf_2",
+      "ActivityTypeId": "shelf_sorting",
+      "X": 0,
+      "Z": -5,
+      "Radius": 1.5,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "shelf_3",
+      "ActivityTypeId": "shelf_sorting",
+      "X": 6,
+      "Z": -5,
+      "Radius": 1.5,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "shelf_4",
+      "ActivityTypeId": "shelf_sorting",
+      "X": -6,
+      "Z": -9,
+      "Radius": 1.5,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "shelf_5",
+      "ActivityTypeId": "shelf_sorting",
+      "X": 0,
+      "Z": -8.999999,
+      "Radius": 1.5,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "shelf_6",
+      "ActivityTypeId": "shelf_sorting",
+      "X": 6,
+      "Z": -8.985001,
+      "Radius": 1.5,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_7",
       "ActivityTypeId": "dirt",
-      "X": 4,
-      "Z": -6,
-      "Radius": 2.5,
+      "X": -5.9850025,
+      "Z": -7.0424957,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_8",
+      "ActivityTypeId": "dirt",
+      "X": 0.13499832,
+      "Z": -7.177496,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_9",
+      "ActivityTypeId": "dirt",
+      "X": 5.999997,
+      "Z": -7.0424976,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_10",
+      "ActivityTypeId": "dirt",
+      "X": -3.6900015,
+      "Z": -15.112501,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_11",
+      "ActivityTypeId": "dirt",
+      "X": 2.8499985,
+      "Z": -15.052504,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_12",
+      "ActivityTypeId": "dirt",
+      "X": -3.0750027,
+      "Z": -3.487502,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_13",
+      "ActivityTypeId": "dirt",
+      "X": 3.2399979,
+      "Z": -3.4275026,
+      "Radius": 2,
+      "LinkedPointIds": []
+    },
+    {
+      "Id": "point_14",
+      "ActivityTypeId": "dirt",
+      "X": -0.18000412,
+      "Z": 1.1624975,
+      "Radius": 2,
       "LinkedPointIds": []
     },
     {
       "Id": "checkout",
       "ActivityTypeId": "checkout",
-      "X": 0,
-      "Z": -0.5,
-      "Radius": 2.5,
+      "X": 6.1050005,
+      "Z": 1.1475,
+      "Radius": 2,
       "LinkedPointIds": [
         "queue_1",
         "queue_2",
@@ -144,20 +495,30 @@
     {
       "Id": "queue_1",
       "ActivityTypeId": "queue_slot",
-      "X": 0,
-      "Z": -1.8
+      "X": 6.075,
+      "Z": -2.0475001,
+      "Radius": 1,
+      "LinkedPointIds": []
     },
     {
       "Id": "queue_2",
       "ActivityTypeId": "queue_slot",
-      "X": 0,
-      "Z": -3.1
+      "X": 4.784997,
+      "Z": -2.0474992,
+      "Radius": 1,
+      "LinkedPointIds": []
     },
     {
       "Id": "queue_3",
       "ActivityTypeId": "queue_slot",
-      "X": 0,
-      "Z": -4.4
+      "X": 3.5249996,
+      "Z": -2.002499,
+      "Radius": 1,
+      "LinkedPointIds": []
     }
-  ]
+  ],
+  "PlayerSpawn": {
+    "X": -0.25499916,
+    "Z": -2.5950017
+  }
 }

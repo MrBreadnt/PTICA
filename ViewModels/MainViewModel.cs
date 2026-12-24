@@ -177,7 +177,7 @@ public sealed class MainViewModel : ReactiveObject
 
         if (State != GameState.Editor)
         {
-            _renderer.SetWorldCamera(World.Player.X, World.Player.Z, Renderer.DefaultWorldViewWidth-10f);
+            _renderer.SetWorldCamera(World.Player.X, World.Player.Z - 2f, Renderer.DefaultWorldViewWidth - 10f);
             _renderer.BeginFrame(0.55f, 0.75f, 0.95f);
             World.Render(_renderer);
 
