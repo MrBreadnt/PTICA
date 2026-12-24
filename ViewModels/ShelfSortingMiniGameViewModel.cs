@@ -93,10 +93,14 @@ public sealed class ShelfSortingMiniGameViewModel : MiniGameViewModel
 
         int clickedSlot = FindAvailableSlot(_heldTypeIndex, _mouseX, _mouseY, width, height);
         if (clickedSlot < 0)
+        {
+            Audio?.PlayEffect(AssetPaths.Audio.InvalidAction);
             return;
+        }
 
         _slots[clickedSlot].Filled = true;
         _heldTypeIndex = -1;
+        Audio?.PlayEffect(AssetPaths.Audio.Action);
         if (_slots.All(slot => slot.Filled))
             Finish(true);
     }

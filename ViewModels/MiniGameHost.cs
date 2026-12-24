@@ -35,12 +35,14 @@ public sealed class MiniGameHost : ReactiveObject
         miniGame.Finished += result =>
         {
             Active = null;
+            _audio.PlayEffect(AssetPaths.Audio.MiniGameTransition);
             if (_activity != null)
                 Finished?.Invoke(_activity, result);
             _activity = null;
         };
 
         Active = miniGame;
+        _audio.PlayEffect(AssetPaths.Audio.MiniGameTransition);
         try
         {
             await miniGame.PrepareAsync();
@@ -57,6 +59,8 @@ public sealed class MiniGameHost : ReactiveObject
 
     public void Cancel()
     {
+        if (Active != null)
+            _audio.PlayEffect(AssetPaths.Audio.MiniGameTransition);
         Active = null;
         _activity = null;
     }

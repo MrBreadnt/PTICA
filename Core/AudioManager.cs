@@ -12,7 +12,7 @@ public sealed class AudioManager : IDisposable
     private bool _loopMusic;
     private string? _musicPath;
 
-    private const double MusicVolume = 0.35;
+    private const double MusicVolume = 0.30;
     private const double EffectsVolume = 0.55;
     public bool IsMuted { get; private set; }
 

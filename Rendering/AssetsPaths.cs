@@ -29,6 +29,10 @@ public static class AssetPaths
         public const string Success = AudioRoot + "/success.wav";
         public const string Penalty = AudioRoot + "/penalty.wav";
         public const string GameOver = AudioRoot + "/game_over.wav";
+        public const string InvalidAction = AudioRoot + "/gravel1.mp3";
+        public const string Action = AudioRoot + "/wood4.mp3";
+        public const string MiniGameTransition = AudioRoot + "/in.mp3";
+        public const string Scan = AudioRoot + "/beep.mp3";
     }
 
     public static class Props

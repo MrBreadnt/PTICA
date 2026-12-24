@@ -119,7 +119,7 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
                 continue;
 
             _products.RemoveAt(i);
-            Audio?.PlayEffect(AssetPaths.Audio.Success);
+            Audio?.PlayEffect(AssetPaths.Audio.Scan);
             if (_products.Count == 0)
             {
                 if (_currentCustomer >= _totalCustomers)

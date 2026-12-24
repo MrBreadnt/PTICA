@@ -86,7 +86,7 @@ public sealed class DirtCleanupMiniGameViewModel : MiniGameViewModel
         }
 
         if (!_wasWiping)
-            Audio?.PlayEffect(AssetPaths.Audio.Wipe);
+            Audio?.PlayEffect(AssetPaths.Audio.Action);
         _wasWiping = true;
 
         float mx = input.MouseX;

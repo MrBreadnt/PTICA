@@ -96,7 +96,7 @@ public sealed class MainViewModel : ReactiveObject
         var player = CreatePlayer(assets);
         World = new World(player, assets, Activities);
         World.MinigameRequested += OnMinigameRequested;
-        Menu = new MainMenuViewModel();
+        Menu = new MainMenuViewModel(Audio);
         Menu.StartGameRequested += async () => await StartGameAsync();
         Menu.EditorRequested += () => StartEditor();
         Menu.QuitRequested += () => Application.Current.Shutdown();
@@ -107,7 +107,11 @@ public sealed class MainViewModel : ReactiveObject
         };
         Menu.ResumeRequested += ResumeGame;
         Menu.MainMenuRequested += ReturnToMenu;
-        Hud.ScoreSubmitted += async name => await SubmitScoreAsync(name);
+        Hud.ScoreSubmitted += async name =>
+        {
+            Audio.PlayEffect(AssetPaths.Audio.Action);
+            await SubmitScoreAsync(name);
+        };
 
 
         Editor = new EditorViewModel(_renderer, _assets, Activities, Scenes);

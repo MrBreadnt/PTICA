@@ -9,6 +9,8 @@ namespace PTICA.ViewModels;
 // Класс MainMenuViewModel: команды главного меню.
 public sealed class MainMenuViewModel : ReactiveObject
 {
+    private readonly AudioManager _audio;
+
     public event Action? StartGameRequested;
     public event Action? EditorRequested;
     public event Action? QuitRequested;
@@ -80,27 +82,37 @@ public sealed class MainMenuViewModel : ReactiveObject
 
     public bool HasLeaderboardEntries => _leaderboardEntries.Count > 0;
 
-    public MainMenuViewModel()
+    public MainMenuViewModel(AudioManager audio)
     {
+        _audio = audio;
         LeaderboardEntries = new ReadOnlyObservableCollection<LeaderboardEntry>(_leaderboardEntries);
-        StartGameCommand = new RelayCommand(() => StartGameRequested?.Invoke());
-        EditorCommand = new RelayCommand(() => EditorRequested?.Invoke());
-        QuitCommand = new RelayCommand(() => QuitRequested?.Invoke());
-        MuteCommand = new RelayCommand(() => MuteRequested?.Invoke());
-        SettingsCommand = new RelayCommand(() => IsSettingsOpen = true);
-        SettingsBackCommand = new RelayCommand(() => IsSettingsOpen = false);
-        ResumeCommand = new RelayCommand(() => ResumeRequested?.Invoke());
-        MainMenuCommand = new RelayCommand(() => MainMenuRequested?.Invoke());
-        FullscreenCommand = new RelayCommand(() => FullscreenRequested?.Invoke());
-        LeaderboardCommand = new RelayCommand(
+        StartGameCommand = CreateActionCommand(() => StartGameRequested?.Invoke());
+        EditorCommand = CreateActionCommand(() => EditorRequested?.Invoke());
+        QuitCommand = CreateActionCommand(() => QuitRequested?.Invoke());
+        MuteCommand = CreateActionCommand(() => MuteRequested?.Invoke());
+        SettingsCommand = CreateActionCommand(() => IsSettingsOpen = true);
+        SettingsBackCommand = CreateActionCommand(() => IsSettingsOpen = false);
+        ResumeCommand = CreateActionCommand(() => ResumeRequested?.Invoke());
+        MainMenuCommand = CreateActionCommand(() => MainMenuRequested?.Invoke());
+        FullscreenCommand = CreateActionCommand(() => FullscreenRequested?.Invoke());
+        LeaderboardCommand = CreateActionCommand(
             () =>
             {
                 IsLeaderboardOpen = true;
                 LeaderboardRequested?.Invoke();
             },
             () => HasLeaderboardEntries);
-        LeaderboardBackCommand = new RelayCommand(() => IsLeaderboardOpen = false);
+        LeaderboardBackCommand = CreateActionCommand(() => IsLeaderboardOpen = false);
     }
+
+    private ICommand CreateActionCommand(Action action, Func<bool>? canExecute = null) =>
+        new RelayCommand(
+            () =>
+            {
+                _audio.PlayEffect(PTICA.Rendering.AssetPaths.Audio.Action);
+                action();
+            },
+            canExecute);
 
     public void SetMuted(bool muted) => IsMuted = muted;
     public void SetPaused(bool paused) => IsPaused = paused;
