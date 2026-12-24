@@ -6,7 +6,7 @@ namespace PTICA.Gameplay;
 public sealed class RatingSystem
 {
     public const float Max = 10f;
-    public const float Minimum = 1f;
+    public const float Minimum = 0f;
 
     public float Current { get; private set; } = Max;
     public bool IsGameOver => Current <= 0f;

@@ -75,6 +75,12 @@ public sealed class MainViewModel : ReactiveObject
         MiniGames.Finished += (activity, success) =>
         {
             activity.ResumeFromMiniGame();
+            if (Rating.IsGameOver)
+            {
+                FailShift();
+                Input.Reset();
+                return;
+            }
             if (success)
             {
                 activity.Resolve();
@@ -145,6 +151,7 @@ public sealed class MainViewModel : ReactiveObject
             World.LoadScene(scene);
             World.Rating.Reset();
             Hud.ResetShiftResult();
+            _penaltyEffectPlayed = false;
             GenerateShiftGoals();
             Hud.SetShiftGoals(_shiftTargets);
             World.ConfigureShiftGoals(_shiftTargets);
@@ -198,6 +205,17 @@ public sealed class MainViewModel : ReactiveObject
             + _shiftTargets.Values.Sum() * 100;
         Hud.GameOverText = "Смена успешно завершена";
         Hud.IsShiftSuccess = true;
+        Hud.PlayerName = "Аноним";
+        State = GameState.GameOver;
+    }
+
+    private void FailShift()
+    {
+        MiniGames.Cancel();
+        Audio.PlayEffect(AssetPaths.Audio.GameOver);
+        Hud.Score = 0;
+        Hud.GameOverText = "Рейтинг достиг нуля";
+        Hud.IsShiftSuccess = false;
         Hud.PlayerName = "Аноним";
         State = GameState.GameOver;
     }
@@ -269,6 +287,8 @@ public sealed class MainViewModel : ReactiveObject
             case GameState.Playing:
                 World.Update(dt, Input);
                 UpdateHud();
+                if (Rating.IsGameOver)
+                    FailShift();
                 break;
 
             case GameState.Minigame:
@@ -279,6 +299,11 @@ public sealed class MainViewModel : ReactiveObject
                     (1f - MiniGames.Active.OverlayProgress) * _renderer.Height);
                 MiniGames.Active?.Update(dt, Input, _renderer.Width, _renderer.Height);
                 Hud.Rating = Rating.Current;
+                if (Rating.IsGameOver)
+                {
+                    FailShift();
+                    Input.Reset();
+                }
                 break;
 
             case GameState.Editor:
