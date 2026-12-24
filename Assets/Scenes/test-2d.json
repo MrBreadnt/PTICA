@@ -49,7 +49,7 @@
       "Name": "Full shelf row 2 center",
       "SpritePath": "Assets/Sprites/Props/shelf.png",
       "ActivityPointId": "shelf_5",
-      "ActivitySpritePath": "Assets/Sprites/Props/shelf.png",
+      "ActivitySpritePath": "Assets/Sprites/Props/shelf_empty.png",
       "X": 0,
       "Z": -9,
       "Width": 3.5,
