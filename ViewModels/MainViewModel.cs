@@ -251,6 +251,10 @@ public sealed class MainViewModel : ReactiveObject
         if (_font == null) return;
         if (State == GameState.Loading)
         {
+            _renderer.SetWorldCamera(0f, 0f, Renderer.DefaultWorldViewWidth);
+            _renderer.BeginFrame(0.55f, 0.75f, 0.95f);
+            World.RenderGround(_renderer);
+            _renderer.EndFrame();
             Input.EndFrame();
             return;
         }

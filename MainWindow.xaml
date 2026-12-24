@@ -23,18 +23,18 @@
                 <views:HudView DataContext="{Binding Hud}" VerticalAlignment="Top"
                        Visibility="{Binding DataContext.IsShiftViewVisible, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"/>
 
-                <Border Background="#CC000000"
+                <Border Background="Transparent"
                         Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
                     <StackPanel HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
                         <TextBlock Text="ЗАГРУЗКА"
                                    FontSize="64"
                                    FontWeight="Bold"
-                                   Foreground="White"
+                                   Foreground="Black"
                                    HorizontalAlignment="Center"/>
                         <TextBlock Text="Подготовка смены..."
                                    FontSize="26"
-                                   Foreground="Gold"
+                                   Foreground="Black"
                                    HorizontalAlignment="Center"
                                    Margin="0,12,0,0"/>
                     </StackPanel>

@@ -242,21 +242,7 @@ public sealed class World
 
     public void Render(Renderer renderer)
     {
-        var commands = new List<DrawCommand>(1 + _objects.Count + _activities.Count);
-
-        commands.Add(new DrawCommand
-        {
-            Type = DrawCommand.CmdRect,
-            TexId = _groundTex,
-            X = -GroundHalf,
-            Y = -GroundHalf,
-            Width = GroundHalf * 2f,
-            Height = GroundHalf * 2f,
-            UvScaleX = GroundHalf * 2f / GroundTileSize,
-            UvScaleY = GroundHalf * 2f / GroundTileSize * _groundTextureAspect,
-            R = 1f, G = 1f, B = 1f, A = 1f,
-        });
-        renderer.DrawBatch(commands.ToArray(), commands.Count);
+        RenderGround(renderer);
 
         foreach (var activity in _activities)
             activity.Render(renderer);
@@ -336,6 +322,23 @@ public sealed class World
             .Select(item => item.Command)
             .ToArray();
         renderer.DrawBatch(spriteCommands, spriteCommands.Length);
+    }
+
+    public void RenderGround(Renderer renderer)
+    {
+        var ground = new DrawCommand
+        {
+            Type = DrawCommand.CmdRect,
+            TexId = _groundTex,
+            X = -GroundHalf,
+            Y = -GroundHalf,
+            Width = GroundHalf * 2f,
+            Height = GroundHalf * 2f,
+            UvScaleX = GroundHalf * 2f / GroundTileSize,
+            UvScaleY = GroundHalf * 2f / GroundTileSize * _groundTextureAspect,
+            R = 1f, G = 1f, B = 1f, A = 1f,
+        };
+        renderer.DrawBatch(new[] { ground }, 1);
     }
 
     private SpriteAssetData GetSpriteAsset(string path)
