@@ -26,6 +26,7 @@ public sealed class World
     private readonly List<SceneObjectRuntime> _objects = new();
     private readonly List<ActivitySpawnData> _spawnPoints = new();
     private readonly List<ActivityRuntime> _activities = new();
+    private readonly Dictionary<string, int> _remainingGoals = new(StringComparer.Ordinal);
     private readonly int _groundTex;
     private readonly float _groundTextureAspect;
 
@@ -120,6 +121,23 @@ public sealed class World
 
     public void UpdateDuringMinigame(float dt) => UpdateActivities(dt);
 
+    public void ConfigureShiftGoals(IReadOnlyDictionary<string, int> goals)
+    {
+        _remainingGoals.Clear();
+        foreach (var goal in goals)
+            _remainingGoals[goal.Key] = goal.Value;
+    }
+
+    public bool RecordSuccessfulActivity(ActivityRuntime activity)
+    {
+        if (_remainingGoals.TryGetValue(activity.Point.ActivityTypeId, out int remaining) && remaining > 0)
+            _remainingGoals[activity.Point.ActivityTypeId] =
+                Math.Max(0, remaining - activity.SuccessfulUnits);
+
+        return _remainingGoals.Count > 0 &&
+            _remainingGoals.Values.All(value => value <= 0);
+    }
+
     private void UpdateActivities(float dt)
     {
         foreach (var activity in _activities)
@@ -158,7 +176,10 @@ public sealed class World
             .SelectMany(point => point.LinkedPointIds)
             .ToHashSet(StringComparer.Ordinal);
         var free = _spawnPoints
-            .Where(point => !usedIds.Contains(point.Id) && !linkedIds.Contains(point.Id))
+            .Where(point => !usedIds.Contains(point.Id)
+                && !linkedIds.Contains(point.Id)
+                && _remainingGoals.TryGetValue(point.ActivityTypeId, out int remaining)
+                && remaining > 0)
             .ToList();
         if (free.Count == 0)
             return;

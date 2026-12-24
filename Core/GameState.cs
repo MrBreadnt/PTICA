@@ -4,6 +4,7 @@ namespace PTICA.Core;
 public enum GameState
 {
     MainMenu,
+    Loading,
     Playing,
     Minigame,
     Paused,

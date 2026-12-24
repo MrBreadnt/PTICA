@@ -10,6 +10,7 @@
                     <MultiDataTrigger.Conditions>
                         <Condition Binding="{Binding Menu.IsSettingsOpen}" Value="False"/>
                         <Condition Binding="{Binding Menu.IsPaused}" Value="False"/>
+                            <Condition Binding="{Binding Menu.IsLeaderboardOpen}" Value="False"/>
                     </MultiDataTrigger.Conditions>
                     <Setter Property="Visibility" Value="Visible"/>
                 </MultiDataTrigger>
@@ -33,6 +34,14 @@
                     </MultiDataTrigger.Conditions>
                     <Setter Property="Visibility" Value="Visible"/>
                 </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="LeaderboardPanelStyle" TargetType="Border">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Menu.IsLeaderboardOpen}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
             </Style.Triggers>
         </Style>
         <Style x:Key="FlatButton" TargetType="Button">
@@ -105,29 +114,70 @@
                     Style="{StaticResource MainPanelStyle}">
             <TextBlock Text="PTICA" FontSize="96" FontWeight="Bold"
                        Foreground="Black" HorizontalAlignment="Center" Margin="0,0,0,60"/>
-            <Button Content="Play" Command="{Binding Menu.StartGameCommand}" Style="{StaticResource FlatButton}"/>
-            <Button Content="Settings" Command="{Binding Menu.SettingsCommand}" Style="{StaticResource FlatButton}"/>
-            <Button Content="Quit" Command="{Binding Menu.QuitCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Играть" Command="{Binding Menu.StartGameCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Рейтинг"
+                    Command="{Binding Menu.LeaderboardCommand}"
+                    Style="{StaticResource FlatButton}"/>
+            <Button Content="Настройки" Command="{Binding Menu.SettingsCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Выход" Command="{Binding Menu.QuitCommand}" Style="{StaticResource FlatButton}"/>
         </StackPanel>
 
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                     Style="{StaticResource SettingsPanelStyle}">
-            <TextBlock Text="Settings" FontSize="64" FontWeight="Bold"
+            <TextBlock Text="Настройки" FontSize="64" FontWeight="Bold"
                        Foreground="Black" HorizontalAlignment="Center" Margin="0,0,0,40"/>
-            <Button Content="Editor" Command="{Binding Menu.EditorCommand}"
+            <Button Content="Редактор" Command="{Binding Menu.EditorCommand}"
                     Style="{StaticResource FlatButton}"/>
             <Button Content="{Binding Menu.MuteText}" Command="{Binding Menu.MuteCommand}" Style="{StaticResource FlatButton}"/>
             <Button Content="{Binding Menu.FullscreenText}" Command="{Binding Menu.FullscreenCommand}" Style="{StaticResource FlatButton}"/>
-            <Button Content="Back" Command="{Binding Menu.SettingsBackCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Назад" Command="{Binding Menu.SettingsBackCommand}" Style="{StaticResource FlatButton}"/>
         </StackPanel>
 
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                     Style="{StaticResource PausePanelStyle}">
-            <TextBlock Text="Paused" FontSize="64" FontWeight="Bold"
+            <TextBlock Text="Пауза" FontSize="64" FontWeight="Bold"
                        Foreground="Black" HorizontalAlignment="Center" Margin="0,0,0,40"/>
-            <Button Content="Resume" Command="{Binding Menu.ResumeCommand}" Style="{StaticResource FlatButton}"/>
-            <Button Content="Settings" Command="{Binding Menu.SettingsCommand}" Style="{StaticResource FlatButton}"/>
-            <Button Content="Main menu" Command="{Binding Menu.MainMenuCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Продолжить" Command="{Binding Menu.ResumeCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Настройки" Command="{Binding Menu.SettingsCommand}" Style="{StaticResource FlatButton}"/>
+            <Button Content="Главное меню" Command="{Binding Menu.MainMenuCommand}" Style="{StaticResource FlatButton}"/>
         </StackPanel>
+
+        <Border Width="520" Height="620"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="#F2FFFFFF" CornerRadius="12"
+                Padding="24"
+                Style="{StaticResource LeaderboardPanelStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Рейтинг"
+                           FontSize="52" FontWeight="Bold"
+                           Foreground="Black"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,16"/>
+                <ItemsControl Grid.Row="1"
+                              ItemsSource="{Binding Menu.LeaderboardEntries}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#777777" BorderThickness="0,0,0,1"
+                                    Padding="4,8">
+                                <TextBlock Text="{Binding DisplayText}"
+                                           FontSize="28" Foreground="Black"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Grid.Row="2"
+                        Content="Назад"
+                        Command="{Binding Menu.LeaderboardBackCommand}"
+                        Style="{StaticResource FlatButton}"
+                        HorizontalAlignment="Center"
+                        Margin="0,16,0,0"/>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

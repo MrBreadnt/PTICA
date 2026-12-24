@@ -38,24 +38,24 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Width="300">
 
-                    <TextBlock Text="EDITOR" FontSize="24" FontWeight="Bold"
+                    <TextBlock Text="РЕДАКТОР" FontSize="24" FontWeight="Bold"
                                Foreground="White" Margin="0,0,0,8"/>
 
-                    <TextBlock Text="Mode" Foreground="#AAA" Margin="0,0,0,4"/>
+                    <TextBlock Text="Режим" Foreground="#AAA" Margin="0,0,0,4"/>
                     <ComboBox ItemsSource="{Binding AvailableModes}"
                               SelectedItem="{Binding Mode, Mode=TwoWay}"
                               ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
                               ItemTemplate="{StaticResource EditorComboBoxItemTemplate}"
                               Margin="0,0,0,12"/>
 
-                    <TextBlock Text="Sprite for new objects" Foreground="#AAA" Margin="0,0,0,4"/>
+                    <TextBlock Text="Спрайт для новых объектов" Foreground="#AAA" Margin="0,0,0,4"/>
                     <ComboBox ItemsSource="{Binding AvailableSpritePaths}"
                               SelectedItem="{Binding SelectedSpritePath, Mode=TwoWay}"
                               ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
                               ItemTemplate="{StaticResource EditorComboBoxItemTemplate}"
                               Margin="0,0,0,12"/>
 
-                    <TextBlock Text="Activity type" Foreground="#AAA" Margin="0,0,0,4"/>
+                    <TextBlock Text="Тип активности" Foreground="#AAA" Margin="0,0,0,4"/>
                     <ComboBox ItemsSource="{Binding AvailableActivityTypes}"
                               SelectedItem="{Binding SelectedActivityType, Mode=TwoWay}"
                               ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
@@ -64,17 +64,17 @@
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <Button Click="Save_Click" Width="70" Margin="0,0,6,0">
-                            <TextBlock Text="Save" FontFamily="Arial" FontSize="14"/>
+                            <TextBlock Text="Сохранить" FontFamily="Arial" FontSize="14"/>
                         </Button>
                         <Button Click="Delete_Click" Width="70">
-                            <TextBlock Text="Delete" FontFamily="Arial" FontSize="14"/>
+                            <TextBlock Text="Удалить" FontFamily="Arial" FontSize="14"/>
                         </Button>
                     </StackPanel>
 
                     <TextBlock Text="{Binding StatusMessage}" Foreground="#7C7C7C"
                                TextWrapping="Wrap" FontSize="13" Margin="0,0,0,12"/>
 
-                    <TextBlock Text="Scene items" Foreground="#AAA" Margin="0,0,0,4"/>
+                    <TextBlock Text="Объекты сцены" Foreground="#AAA" Margin="0,0,0,4"/>
                     <ListBox ItemsSource="{Binding Items}"
                              SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                              ItemContainerStyle="{StaticResource EditorListBoxItemStyle}"
@@ -89,11 +89,11 @@
                     </ListBox>
 
                     <StackPanel Visibility="{Binding HasSpriteAssetSelected, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Text="Texture boxes" Foreground="#FFD700" Margin="0,0,0,4"/>
+                        <TextBlock Text="Границы текстуры" Foreground="#FFD700" Margin="0,0,0,4"/>
                         <TextBlock Text="{Binding SelectedSpriteAsset.TexturePath}" Foreground="#AAA"
                                    TextWrapping="Wrap" FontSize="13" Margin="0,0,0,6"/>
 
-                        <TextBlock Text="Hitbox: X / Y / Width / Height" Foreground="#FF8888" Margin="0,4,0,2"/>
+                        <TextBlock Text="Хитбокс: X / Y / Ширина / Высота" Foreground="#FF8888" Margin="0,4,0,2"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
                             <TextBlock Text="X" Width="30" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="55" Text="{Binding SelectedSpriteAsset.HitboxX, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
@@ -103,11 +103,11 @@
                             <TextBox Width="55" Text="{Binding SelectedSpriteAsset.HitboxWidth, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Height" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Высота" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedSpriteAsset.HitboxHeight, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
 
-                        <TextBlock Text="Texturebox: X / Y / Width / Height" Foreground="#66CCFF" Margin="0,8,0,2"/>
+                        <TextBlock Text="Граница текстуры: X / Y / Ширина / Высота" Foreground="#66CCFF" Margin="0,8,0,2"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
                             <TextBlock Text="X" Width="30" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="55" Text="{Binding SelectedSpriteAsset.TextureBoxX, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
@@ -117,39 +117,39 @@
                             <TextBox Width="55" Text="{Binding SelectedSpriteAsset.TextureBoxWidth, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Height" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Высота" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedSpriteAsset.TextureBoxHeight, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel Visibility="{Binding HasObjectSelected, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Text="Object properties" Foreground="#FFD700" Margin="0,0,0,4"/>
+                        <TextBlock Text="Свойства объекта" Foreground="#FFD700" Margin="0,0,0,4"/>
 
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Name" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Имя" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedObject.Name, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
-                        <TextBlock Text="Texture" Foreground="#AAA" Margin="0,5,0,2"/>
+                        <TextBlock Text="Текстура" Foreground="#AAA" Margin="0,5,0,2"/>
                         <ComboBox ItemsSource="{Binding AvailableSpritePaths}"
                                   SelectedItem="{Binding SelectedObject.SpritePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                   ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
                                   ItemTemplate="{StaticResource EditorComboBoxItemTemplate}"
                                   IsTextSearchEnabled="True" MaxDropDownHeight="260" Margin="0,0,0,6"/>
-                        <TextBlock Text="Activity point (optional)" Foreground="#AAA" Margin="0,2,0,2"/>
+                        <TextBlock Text="Точка активности (необязательно)" Foreground="#AAA" Margin="0,2,0,2"/>
                         <ComboBox ItemsSource="{Binding AvailableActivityPointOptions}"
                                   SelectedValuePath="Id"
                                   DisplayMemberPath="Label"
                                   SelectedValue="{Binding SelectedObject.ActivityPointId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                   ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
                                   IsTextSearchEnabled="True" MaxDropDownHeight="180" Margin="0,0,0,6"/>
-                        <TextBlock Text="Texture while activity is active (optional)" Foreground="#AAA" Margin="0,2,0,2"/>
+                        <TextBlock Text="Текстура активной задачи (необязательно)" Foreground="#AAA" Margin="0,2,0,2"/>
                         <ComboBox ItemsSource="{Binding AvailableActivitySpriteOptions}"
                                   SelectedValuePath="Path"
                                   DisplayMemberPath="Label"
                                   SelectedValue="{Binding SelectedObject.ActivitySpritePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                   ItemContainerStyle="{StaticResource EditorComboBoxItemStyle}"
                                   IsTextSearchEnabled="True" MaxDropDownHeight="180" Margin="0,0,0,6"/>
-                        <CheckBox Content="Fade when player is behind"
+                        <CheckBox Content="Скрывать за игроком"
                                   IsChecked="{Binding SelectedObject.FadeWhenPlayerBehind, Mode=TwoWay}"
                                   Foreground="White" Margin="0,0,0,6"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
@@ -161,17 +161,17 @@
                             <TextBox Width="220" Text="{Binding SelectedObject.Z, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Width" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Ширина" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedObject.Width, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Height" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Высота" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedObject.Height, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel Visibility="{Binding HasPlayerSpawnSelected, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Text="Player / spawn point" Foreground="#66FFEE" Margin="0,0,0,4"/>
+                        <TextBlock Text="Игрок / точка появления" Foreground="#66FFEE" Margin="0,0,0,4"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
                             <TextBlock Text="X" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedPlayerSpawn.X, UpdateSourceTrigger=PropertyChanged, Delay=100}"/>
@@ -183,14 +183,14 @@
                     </StackPanel>
 
                     <StackPanel Visibility="{Binding HasPointSelected, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Text="Point properties" Foreground="#66FFEE" Margin="0,0,0,4"/>
+                        <TextBlock Text="Свойства точки" Foreground="#66FFEE" Margin="0,0,0,4"/>
 
                         <StackPanel Orientation="Horizontal" Margin="0,2">
                             <TextBlock Text="Id" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedPoint.Id, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Type" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Тип" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedPoint.ActivityTypeId, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
@@ -202,11 +202,11 @@
                             <TextBox Width="220" Text="{Binding SelectedPoint.Z, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Radius" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Радиус" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedPoint.Radius, UpdateSourceTrigger=PropertyChanged, Delay=200}"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="Linked" Width="55" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Связи" Width="55" Foreground="White" VerticalAlignment="Center"/>
                             <TextBox Width="220" Text="{Binding SelectedPoint.LinkedIdsCsv, UpdateSourceTrigger=PropertyChanged, Delay=300}"/>
                         </StackPanel>
                     </StackPanel>

@@ -21,7 +21,24 @@
                 Visibility="{Binding IsMenuVisible, Converter={StaticResource BoolToVis}}"/>
 
                 <views:HudView DataContext="{Binding Hud}" VerticalAlignment="Top"
-                       Visibility="{Binding DataContext.IsPlaying, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"/>
+                       Visibility="{Binding DataContext.IsShiftViewVisible, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"/>
+
+                <Border Background="#CC000000"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="ЗАГРУЗКА"
+                                   FontSize="64"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Подготовка смены..."
+                                   FontSize="26"
+                                   Foreground="Gold"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
 
                 <views:GameOverView
                     Visibility="{Binding IsGameOver, Converter={StaticResource BoolToVis}}"/>
@@ -41,6 +58,9 @@
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding IsEditorMode}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsLoading}" Value="True">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
                             </Style.Triggers>

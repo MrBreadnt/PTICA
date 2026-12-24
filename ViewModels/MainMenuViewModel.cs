@@ -1,5 +1,7 @@
 using System.Windows.Input;
+using System.Collections.ObjectModel;
 using PTICA.Core;
+using PTICA.Data;
 using ReactiveUI;
 
 namespace PTICA.ViewModels;
@@ -14,6 +16,7 @@ public sealed class MainMenuViewModel : ReactiveObject
     public event Action? ResumeRequested;
     public event Action? MainMenuRequested;
     public event Action? FullscreenRequested;
+    public event Action? LeaderboardRequested;
 
     public ICommand StartGameCommand { get; }
     public ICommand EditorCommand { get; }
@@ -24,6 +27,11 @@ public sealed class MainMenuViewModel : ReactiveObject
     public ICommand ResumeCommand { get; }
     public ICommand MainMenuCommand { get; }
     public ICommand FullscreenCommand { get; }
+    public ICommand LeaderboardCommand { get; }
+    public ICommand LeaderboardBackCommand { get; }
+
+    private readonly ObservableCollection<LeaderboardEntry> _leaderboardEntries = new();
+    public ReadOnlyObservableCollection<LeaderboardEntry> LeaderboardEntries { get; }
 
     private bool _isSettingsOpen;
     public bool IsSettingsOpen
@@ -49,7 +57,7 @@ public sealed class MainMenuViewModel : ReactiveObject
             this.RaisePropertyChanged(nameof(FullscreenText));
         }
     }
-    public string FullscreenText => IsFullscreen ? "Fullscreen: ON" : "Fullscreen: OFF";
+    public string FullscreenText => IsFullscreen ? "Полный экран: ВКЛ" : "Полный экран: ВЫКЛ";
 
     private bool _isMuted;
     public bool IsMuted
@@ -61,10 +69,20 @@ public sealed class MainMenuViewModel : ReactiveObject
             this.RaisePropertyChanged(nameof(MuteText));
         }
     }
-    public string MuteText => IsMuted ? "Sound: OFF" : "Sound: ON";
+    public string MuteText => IsMuted ? "Звук: ВЫКЛ" : "Звук: ВКЛ";
+
+    private bool _isLeaderboardOpen;
+    public bool IsLeaderboardOpen
+    {
+        get => _isLeaderboardOpen;
+        private set => this.RaiseAndSetIfChanged(ref _isLeaderboardOpen, value);
+    }
+
+    public bool HasLeaderboardEntries => _leaderboardEntries.Count > 0;
 
     public MainMenuViewModel()
     {
+        LeaderboardEntries = new ReadOnlyObservableCollection<LeaderboardEntry>(_leaderboardEntries);
         StartGameCommand = new RelayCommand(() => StartGameRequested?.Invoke());
         EditorCommand = new RelayCommand(() => EditorRequested?.Invoke());
         QuitCommand = new RelayCommand(() => QuitRequested?.Invoke());
@@ -74,10 +92,28 @@ public sealed class MainMenuViewModel : ReactiveObject
         ResumeCommand = new RelayCommand(() => ResumeRequested?.Invoke());
         MainMenuCommand = new RelayCommand(() => MainMenuRequested?.Invoke());
         FullscreenCommand = new RelayCommand(() => FullscreenRequested?.Invoke());
+        LeaderboardCommand = new RelayCommand(
+            () =>
+            {
+                IsLeaderboardOpen = true;
+                LeaderboardRequested?.Invoke();
+            },
+            () => HasLeaderboardEntries);
+        LeaderboardBackCommand = new RelayCommand(() => IsLeaderboardOpen = false);
     }
 
     public void SetMuted(bool muted) => IsMuted = muted;
     public void SetPaused(bool paused) => IsPaused = paused;
     public void SetFullscreen(bool fullscreen) => IsFullscreen = fullscreen;
     public void CloseSettings() => IsSettingsOpen = false;
+    public void CloseLeaderboard() => IsLeaderboardOpen = false;
+
+    public void SetLeaderboardEntries(IEnumerable<LeaderboardEntry> entries)
+    {
+        _leaderboardEntries.Clear();
+        foreach (var entry in entries)
+            _leaderboardEntries.Add(entry);
+        this.RaisePropertyChanged(nameof(HasLeaderboardEntries));
+        (LeaderboardCommand as RelayCommand)?.RaiseCanExecuteChanged();
+    }
 }

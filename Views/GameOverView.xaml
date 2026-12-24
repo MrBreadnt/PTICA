@@ -4,9 +4,9 @@
     <Grid Background="#CC000000">
         <StackPanel HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="420">
-            <TextBlock Text="GAME OVER"
-                       FontSize="64"
+                    Width="520">
+            <TextBlock Text="СМЕНА ЗАВЕРШЕНА"
+                       FontSize="52"
                        FontWeight="Bold"
                        Foreground="White"
                        HorizontalAlignment="Center"
@@ -17,7 +17,7 @@
                        TextAlignment="Center"
                        HorizontalAlignment="Center"
                        Margin="0,0,0,12"/>
-            <TextBlock Text="Final rating"
+            <TextBlock Text="Итоговый рейтинг"
                        FontSize="20"
                        Foreground="Gold"
                        HorizontalAlignment="Center"/>
@@ -26,12 +26,32 @@
                        Foreground="Gold"
                        HorizontalAlignment="Center"
                        Margin="0,4,0,36"/>
-            <Button Content="Play again"
+            <TextBlock Text="Игровое имя"
+                       FontSize="18"
+                       Foreground="White"
+                       HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Hud.PlayerName, UpdateSourceTrigger=PropertyChanged}"
+                     FontSize="22"
+                     Height="42"
+                     Margin="0,4,0,12"
+                     MaxLength="24"
+                     TextAlignment="Center"/>
+            <TextBlock Text="{Binding Hud.Score, StringFormat=Очки: {0:N0}}"
+                       FontSize="20"
+                       Foreground="Gold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,12"/>
+            <Button Content="Сохранить в рейтинг"
+                    Command="{Binding Hud.SubmitScoreCommand}"
+                    FontSize="24"
+                    Height="56"
+                    Margin="0,0,0,12"/>
+            <Button Content="Играть снова"
                     Command="{Binding Menu.StartGameCommand}"
                     FontSize="24"
                     Height="56"
                     Margin="0,0,0,12"/>
-            <Button Content="Main menu"
+            <Button Content="Главное меню"
                     Command="{Binding Menu.MainMenuCommand}"
                     FontSize="24"
                     Height="56"/>

@@ -14,12 +14,12 @@ public partial class EditorOverlayView : UserControl
         try
         {
             await vm.SaveAsync();
-            MessageBox.Show($"Saved to {PTICA.Data.ScenePaths.Default}",
-                "Save", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"Сохранено в {PTICA.Data.ScenePaths.Default}",
+                "Сохранение", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Save failed",
+            MessageBox.Show(ex.Message, "Ошибка сохранения",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

@@ -158,7 +158,7 @@ public sealed class EditorViewModel : ReactiveObject
                     !ReferenceEquals(other, point) &&
                     string.Equals(other.Id, value, StringComparison.Ordinal)))
             {
-                StatusMessage = $"Point id '{value}' is already in use";
+                StatusMessage = $"Идентификатор точки '{value}' уже используется";
                 this.RaisePropertyChanged(nameof(SelectedPointId));
                 return;
             }
@@ -234,7 +234,7 @@ public sealed class EditorViewModel : ReactiveObject
         EnsureSpriteCatalog();
         RebuildItems();
         StatusMessage = repairedMissingSprite
-            ? $"Loaded: {scene.Name}. Objects without a texture were assigned the cashbox sprite."
+            ? $"Загружено: {scene.Name}. Объектам без текстуры назначен спрайт кассы."
             : $"Loaded: {scene.Name}";
     }
 
@@ -306,7 +306,7 @@ public sealed class EditorViewModel : ReactiveObject
     private static string SpriteAssetLabel(SpriteAssetData asset)
     {
         string category = asset.TexturePath.Contains("/Characters/", StringComparison.OrdinalIgnoreCase)
-            ? "Player texture"
+            ? "Текстура игрока"
             : "Texture";
         return $"{category} · {Path.GetFileName(asset.TexturePath)}";
     }
@@ -320,10 +320,10 @@ public sealed class EditorViewModel : ReactiveObject
     }
 
     private static string PointLabel(ActivitySpawnData point) =>
-        $"Point {point.Id} [{point.ActivityTypeId}] ({point.X:F1},{point.Z:F1})";
+        $"Точка {point.Id} [{point.ActivityTypeId}] ({point.X:F1},{point.Z:F1})";
 
     private static string PlayerSpawnLabel(PlayerSpawnData spawn) =>
-        $"Player spawn ({spawn.X:F1},{spawn.Z:F1})";
+        $"Точка игрока ({spawn.X:F1},{spawn.Z:F1})";
 
     private void RefreshLabels()
     {
@@ -808,13 +808,13 @@ public sealed class EditorViewModel : ReactiveObject
     {
         if (string.IsNullOrWhiteSpace(SelectedSpritePath))
         {
-            StatusMessage = "Select a sprite first";
+            StatusMessage = "Сначала выберите спрайт";
             return;
         }
 
         var sceneObject = new SceneObjectData
         {
-            Name = $"Sprite {Scene.Objects.Count + 1}",
+            Name = $"Спрайт {Scene.Objects.Count + 1}",
             SpritePath = SelectedSpritePath,
             X = x,
             Z = z,
@@ -825,14 +825,14 @@ public sealed class EditorViewModel : ReactiveObject
         var item = new EditorItemVm(ObjectLabel(sceneObject), EditorSelectionKind.Object, sceneObject);
         _items.Add(item);
         SelectedItem = item;
-        StatusMessage = $"Placed {sceneObject.Name}";
+        StatusMessage = $"Добавлен объект: {sceneObject.Name}";
     }
 
     private void PlaceActivityPoint(float x, float z)
     {
         if (string.IsNullOrEmpty(SelectedActivityType))
         {
-            StatusMessage = "No activity type selected";
+            StatusMessage = "Не выбран тип активности";
             return;
         }
 
@@ -904,7 +904,7 @@ public sealed class EditorViewModel : ReactiveObject
         }
         else if (data is PlayerSpawnData)
         {
-            StatusMessage = "The player spawn cannot be deleted";
+            StatusMessage = "Точку появления игрока нельзя удалить";
             return;
         }
 
@@ -930,11 +930,11 @@ public sealed class EditorViewModel : ReactiveObject
         try
         {
             await _sceneService.SaveAsync(Scene);
-            StatusMessage = "Saved → " + ScenePaths.Default;
+            StatusMessage = "Сохранено → " + ScenePaths.Default;
         }
         catch (Exception ex)
         {
-            StatusMessage = "Save failed: " + ex.Message;
+            StatusMessage = "Ошибка сохранения: " + ex.Message;
             throw;
         }
     }

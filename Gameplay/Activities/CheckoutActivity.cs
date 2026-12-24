@@ -15,6 +15,7 @@ public sealed class CheckoutActivity : ActivityRuntime
     private float _customerHeight = 1.6f;
 
     public int CustomerCount { get; private set; } = 1;
+    public override int SuccessfulUnits => Math.Clamp(CustomerCount, 1, _queuePoints.Count);
     public override float GraceSeconds => 15f;
     public override float PenaltyPerSecond => 0.08f;
 
@@ -33,6 +34,8 @@ public sealed class CheckoutActivity : ActivityRuntime
     public override void Update(float dt)
     {
         base.Update(dt);
+        if (IsPausedForMiniGame)
+            return;
         if (CustomerCount >= _queuePoints.Count || _queuePoints.Count == 0)
             return;
 

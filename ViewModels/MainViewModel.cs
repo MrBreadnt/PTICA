@@ -30,6 +30,10 @@ public sealed class MainViewModel : ReactiveObject
     public SceneService Scenes { get; } = new();
     public MiniGameHost MiniGames { get; }
     private bool _penaltyEffectPlayed;
+    private readonly Dictionary<string, int> _shiftTargets = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _shiftProgress = new(StringComparer.Ordinal);
+    private readonly LeaderboardService _leaderboard = new();
+    private bool _isStarting;
 
 
     private GameState _state = GameState.MainMenu;
@@ -41,22 +45,27 @@ public sealed class MainViewModel : ReactiveObject
         {
             this.RaiseAndSetIfChanged(ref _state, value);
             this.RaisePropertyChanged(nameof(IsMenuVisible));
+            this.RaisePropertyChanged(nameof(IsLoading));
             this.RaisePropertyChanged(nameof(IsPlaying));
             this.RaisePropertyChanged(nameof(IsMinigameVisible));
             this.RaisePropertyChanged(nameof(IsPaused));
             this.RaisePropertyChanged(nameof(IsEditorMode));
             this.RaisePropertyChanged(nameof(IsGameOver));
+            this.RaisePropertyChanged(nameof(IsShiftViewVisible));
             Menu?.SetPaused(value == GameState.Paused);
             UpdateMusic(value);
         }
     }
 
     public bool IsMenuVisible => State is GameState.MainMenu or GameState.Paused;
+    public bool IsLoading => State == GameState.Loading;
     public bool IsPlaying => State == GameState.Playing;
     public bool IsMinigameVisible => State == GameState.Minigame;
     public bool IsPaused => State == GameState.Paused;
     public bool IsEditorMode => State == GameState.Editor;
     public bool IsGameOver => State == GameState.GameOver;
+    public bool IsShiftViewVisible =>
+        State is GameState.Playing or GameState.Minigame;
 
     public MainViewModel(AssetManager assets, Renderer renderer)
     {
@@ -65,12 +74,17 @@ public sealed class MainViewModel : ReactiveObject
         MiniGames = new MiniGameHost(_assets, Audio);
         MiniGames.Finished += (activity, success) =>
         {
+            activity.ResumeFromMiniGame();
             if (success)
             {
                 activity.Resolve();
+                IncrementShiftProgress(activity);
                 Audio.PlayEffect(AssetPaths.Audio.Success);
             }
-            State = GameState.Playing;
+            if (IsShiftComplete())
+                CompleteShift();
+            else
+                State = GameState.Playing;
             Input.Reset();
         };
 
@@ -82,8 +96,6 @@ public sealed class MainViewModel : ReactiveObject
         var player = CreatePlayer(assets);
         World = new World(player, assets, Activities);
         World.MinigameRequested += OnMinigameRequested;
-        World.Rating.GameOver += OnGameOver;
-
         Menu = new MainMenuViewModel();
         Menu.StartGameRequested += async () => await StartGameAsync();
         Menu.EditorRequested += () => StartEditor();
@@ -95,9 +107,11 @@ public sealed class MainViewModel : ReactiveObject
         };
         Menu.ResumeRequested += ResumeGame;
         Menu.MainMenuRequested += ReturnToMenu;
+        Hud.ScoreSubmitted += async name => await SubmitScoreAsync(name);
 
 
         Editor = new EditorViewModel(_renderer, _assets, Activities, Scenes);
+        _ = LoadLeaderboardAsync();
     }
 
     public void Initialize()
@@ -113,11 +127,96 @@ public sealed class MainViewModel : ReactiveObject
 
     private async Task StartGameAsync()
     {
-        var scene = await Scenes.GetSceneAsync();
-        World.LoadScene(scene);
-        World.Rating.Reset();
-        Hud.Rating = Rating.Current;
-        State = GameState.Playing;
+        if (_isStarting) return;
+        _isStarting = true;
+        Hud.Hint = "";
+        State = GameState.Loading;
+
+        try
+        {
+            await System.Windows.Threading.Dispatcher.Yield(
+                System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+
+            var scene = await Scenes.GetSceneAsync();
+            World.LoadScene(scene);
+            World.Rating.Reset();
+            Hud.ResetShiftResult();
+            GenerateShiftGoals();
+            Hud.SetShiftGoals(_shiftTargets);
+            World.ConfigureShiftGoals(_shiftTargets);
+            Hud.Rating = Rating.Current;
+            Hud.Hint = "";
+            State = GameState.Playing;
+        }
+        finally
+        {
+            _isStarting = false;
+        }
+    }
+
+    private void GenerateShiftGoals()
+    {
+        _shiftTargets.Clear();
+        _shiftProgress.Clear();
+
+        _shiftTargets["dirt"] = Random.Shared.Next(3, 6);
+        _shiftTargets["shelf_sorting"] = Random.Shared.Next(3, 5);
+        _shiftTargets["checkout"] = Random.Shared.Next(2, 4);
+
+        foreach (var target in _shiftTargets)
+            _shiftProgress[target.Key] = 0;
+    }
+
+    private void IncrementShiftProgress(ActivityRuntime activity)
+    {
+        var typeId = activity.Point.ActivityTypeId;
+        if (!_shiftProgress.TryGetValue(typeId, out int progress))
+            return;
+
+        _shiftProgress[typeId] = Math.Min(
+            _shiftTargets[typeId],
+            progress + activity.SuccessfulUnits);
+        Hud.SetGoalProgress(_shiftProgress);
+        World.RecordSuccessfulActivity(activity);
+    }
+
+    private bool IsShiftComplete() =>
+        _shiftTargets.Count > 0 &&
+        _shiftTargets.All(target =>
+            _shiftProgress.TryGetValue(target.Key, out int progress)
+            && progress >= target.Value);
+
+    private void CompleteShift()
+    {
+        MiniGames.Cancel();
+        Audio.PlayEffect(AssetPaths.Audio.Success);
+        Hud.Score = (int)Math.Round(Rating.Current * 1000f)
+            + _shiftTargets.Values.Sum() * 100;
+        Hud.GameOverText = "Смена успешно завершена";
+        Hud.IsShiftSuccess = true;
+        Hud.PlayerName = "Аноним";
+        State = GameState.GameOver;
+    }
+
+    private async Task SubmitScoreAsync(string name)
+    {
+        if (!Hud.IsShiftSuccess)
+            return;
+
+        var entry = new LeaderboardEntry
+        {
+            Name = string.IsNullOrWhiteSpace(name) ? "Аноним" : name.Trim(),
+            Score = Hud.Score,
+            CompletedAt = DateTime.Now,
+        };
+        var entries = await _leaderboard.AddAsync(entry);
+        Menu.SetLeaderboardEntries(entries);
+    }
+
+    private async Task LoadLeaderboardAsync()
+    {
+        var entries = await _leaderboard.LoadAsync();
+        Menu.SetLeaderboardEntries(entries);
     }
 
     private void StartEditor()
@@ -146,6 +245,11 @@ public sealed class MainViewModel : ReactiveObject
     public void Tick(float dt)
     {
         if (_font == null) return;
+        if (State == GameState.Loading)
+        {
+            Input.EndFrame();
+            return;
+        }
         if (State is GameState.MainMenu or GameState.Paused)
         {
             Input.EndFrame();
@@ -160,6 +264,7 @@ public sealed class MainViewModel : ReactiveObject
                 break;
 
             case GameState.Minigame:
+                Hud.Hint = "";
                 World.UpdateDuringMinigame(dt);
                 MiniGames.Active?.TickAnimation(dt);
                 MiniGames.Active?.SetOverlayOffsetY(
@@ -210,7 +315,7 @@ public sealed class MainViewModel : ReactiveObject
             var a = World.NearbyActivity;
             if (a.State == ActivityState.Penalizing)
             {
-                Hud.Hint = "Press E to fix! (RATING DROPPING)";
+                Hud.Hint = "Нажмите E для исправления! (РЕЙТИНГ ПАДАЕТ)";
                 if (!_penaltyEffectPlayed)
                 {
                     Audio.PlayEffect(AssetPaths.Audio.Penalty);
@@ -219,7 +324,7 @@ public sealed class MainViewModel : ReactiveObject
             }
             else
             {
-                Hud.Hint = $"Press E to fix ({a.GraceTimer:F0}s left)";
+                Hud.Hint = $"Нажмите E для исправления ({a.GraceTimer:F0} сек.)";
                 _penaltyEffectPlayed = false;
             }
         }
@@ -229,16 +334,10 @@ public sealed class MainViewModel : ReactiveObject
 
     private void OnMinigameRequested(ActivityRuntime activity)
     {
+        activity.PauseForMiniGame();
+        Hud.Hint = "";
         State = GameState.Minigame;
         _ = MiniGames.LaunchAsync(activity);
-    }
-
-    private void OnGameOver()
-    {
-        MiniGames.Cancel();
-        Audio.PlayEffect(AssetPaths.Audio.GameOver);
-        Hud.GameOverText = "GAME OVER — rating reached 0";
-        State = GameState.GameOver;
     }
 
     public void ReturnToMenu()

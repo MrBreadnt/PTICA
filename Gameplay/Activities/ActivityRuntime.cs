@@ -22,6 +22,8 @@ public abstract class ActivityRuntime
     public abstract float GraceSeconds { get; }
 
     public abstract float PenaltyPerSecond { get; }
+    public bool IsPausedForMiniGame { get; private set; }
+    public virtual int SuccessfulUnits => 1;
 
     protected ActivityRuntime(ActivitySpawnData point)
     {
@@ -31,6 +33,7 @@ public abstract class ActivityRuntime
 
     public virtual void Update(float dt)
     {
+        if (IsPausedForMiniGame) return;
         if (State == ActivityState.WaitingGrace)
         {
             GraceTimer -= dt;
@@ -45,4 +48,6 @@ public abstract class ActivityRuntime
     public virtual void SetLinkedPoints(IReadOnlyList<ActivitySpawnData> points, AssetManager assets) { }
 
     public void Resolve() => State = ActivityState.Resolved;
+    public void PauseForMiniGame() => IsPausedForMiniGame = true;
+    public void ResumeFromMiniGame() => IsPausedForMiniGame = false;
 }
