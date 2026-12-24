@@ -141,10 +141,12 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
         else
             r.DrawRect2D(0, 0, width, height, new Vector4(0.7f, 0.65f, 0.52f, 1f));
 
-        string title = $"Покупатель {_currentCustomer}/{_totalCustomers}   Осталось товаров: {_products.Count}";
-        DrawCenteredText(r, title, width / 2f, 20f, 1.5f, font, new Vector4(0.08f, 0.08f, 0.08f, 1f));
-        DrawCenteredText(r, "Наведите полосу на товар · Q/E — повернуть сканер · ЛКМ — сканировать",
-            width / 2f, 52f, 0.9f, font, new Vector4(0.08f, 0.08f, 0.08f, 1f));
+        const string instruction = "Луч на товар · Q/E — вращать · ЛКМ — сканировать";
+        const float maxInstructionScale = 2f;
+        var instructionSize = r.MeasureText2D(instruction, maxInstructionScale, font);
+        float instructionScale = MathF.Min(maxInstructionScale, (width - 32f) / instructionSize.X);
+        DrawCenteredText(r, instruction, width / 2f, 20f, instructionScale, font,
+            new Vector4(0.08f, 0.08f, 0.08f, 1f));
 
         foreach (var product in _products)
         {
@@ -183,7 +185,7 @@ public sealed class CheckoutScanningMiniGameViewModel : MiniGameViewModel
             float itemHeight = sprite.Definition.SizeAxis == ProductSizeAxis.Height
                 ? sprite.Definition.Size
                 : sprite.Definition.Size / sprite.Aspect;
-            float rotation = (Random.Shared.NextSingle() * 140f - 70f) * MathF.PI / 180f;
+            float rotation = (Random.Shared.NextSingle() * 360f - 180f) * MathF.PI / 180f;
             float extentX = MathF.Abs(MathF.Cos(rotation)) * itemWidth * 0.5f +
                             MathF.Abs(MathF.Sin(rotation)) * itemHeight * 0.5f;
             float extentY = MathF.Abs(MathF.Sin(rotation)) * itemWidth * 0.5f +
