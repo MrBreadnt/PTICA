@@ -7,7 +7,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![WPF](https://img.shields.io/badge/WPF-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![OpenTK](https://img.shields.io/badge/OpenTK-4.9.4-6A8759?style=for-the-badge)
-![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-14-239120?style=for-the-badge&logo=csharp&logoColor=white)
 
 </div>
 
@@ -78,7 +78,7 @@
 - **WPF** — пользовательский интерфейс и главное окно
 - **OpenTK 4.9.4** — рендеринг и интеграция OpenGL
 - **GLWpfControl 4.3.6** — WPF-хост OpenGL
-- **ReactiveUI.WPF 20.1.1** — MVVM и реактивные свойства
+- **ReactiveUI.WPF 28.1.0** — MVVM и реактивные свойства
 - **System.Text.Json** — сохранение рейтинга
 - **OpenGL / 2D-рендеринг** — сцена, спрайты и мини-игры
 
